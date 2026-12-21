@@ -1,33 +1,32 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import MainLayout from "@/layouts/MainLayout";
-import { contactLinks } from "@/data/contact";
+import SeoHead from "@/components/SeoHead";
+import PageIntro from "@/components/editorial/PageIntro";
+import SectionHeader from "@/components/editorial/SectionHeader";
 import ContactMessagePanel from "@/components/ContactMessagePanel";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { contactLinks } from "@/data/contact";
+import { siteConfig } from "@/utils/siteConfig";
 
-const contactMeta: Record<string, { icon: typeof Mail; eyebrow: string; note: string; accent: string }> = {
+const primaryChannels = contactLinks.filter(
+  (item) => item.name === "Email" || item.name === "GitHub" || item.name === "LinkedIn"
+);
+
+const channelMeta: Record<string, { icon: typeof Mail; label: string; note: string }> = {
   Email: {
     icon: Mail,
-    eyebrow: "Direct",
-    note: "Best for detailed conversations, project ideas, and formal outreach.",
-    accent: "cyan",
+    label: "Direct",
+    note: "Best for project discussions, academic outreach, and structured messages.",
   },
   GitHub: {
     icon: Github,
-    eyebrow: "Code",
-    note: "Explore what I am building, the way I structure repos, and my workflow style.",
-    accent: "slate",
+    label: "Code",
+    note: "Browse repositories, commit history, documentation, and active development work.",
   },
   LinkedIn: {
     icon: Linkedin,
-    eyebrow: "Professional",
-    note: "Ideal for networking, academic opportunities, and collaborative discussions.",
-    accent: "blue",
-  },
-  Twitter: {
-    icon: MessageCircle,
-    eyebrow: "Social",
-    note: "A lighter space for updates, thoughts, and quick interactions.",
-    accent: "violet",
+    label: "Professional",
+    note: "Useful for networking, internships, student chapter work, and opportunities.",
   },
 };
 
@@ -36,98 +35,116 @@ function getDisplayValue(url: string) {
 }
 
 export default function Contact() {
+  const canonicalUrl = `${siteConfig.url}contact/`;
+
   return (
-    <MainLayout>
-      <motion.section
-        className="contact-page"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <motion.div
-          className="contact-page__intro"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.06, duration: 0.45 }}
-        >
-          <p className="contact-page__eyebrow">Contact</p>
-          <h1 className="contact-page__title">Reach out in the way that fits the conversation best.</h1>
-          <p className="contact-page__lead">
-            I&apos;m always interested in hearing about projects, technical collaboration, student initiatives, and opportunities to build thoughtful digital experiences.
-          </p>
-        </motion.div>
+    <>
+      <SeoHead
+        title="Get in Touch — Rishit Ghosh"
+        description="Contact Rishit Ghosh for software engineering discussions, project collaboration, internships, and academic opportunities."
+        canonicalUrl={canonicalUrl}
+        ogType="website"
+      />
 
-        <motion.div
-          className="contact-page__layout"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.14, duration: 0.5 }}
-        >
-          <div className="contact-page__grid">
-            {contactLinks.map((contact, index) => {
-              const meta = contactMeta[contact.name];
-              const Icon = meta.icon;
+      <MainLayout>
+        <div className="editorial-page editorial-contact-page">
+          {/* Intro */}
+          <section className="editorial-page__intro" aria-labelledby="contact-title">
+            <PageIntro
+              index="—"
+              label="Contact"
+              title="Get in Touch"
+              titleId="contact-title"
+              lead="Open to engineering discussions, project collaborations, internship opportunities, and thoughtful technical feedback."
+              secondaryLead="Use the direct channels below or send a message through the static-compatible form."
+            />
+          </section>
 
-              return (
-                <motion.a
-                  key={contact.name}
-                  href={contact.url}
-                  target={contact.url.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={contact.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  className={`contact-page__card contact-page__card--${meta.accent}`}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.18 + index * 0.08, duration: 0.45 }}
-                >
-                  <div className="contact-page__card-top">
-                    <span className="contact-page__icon">
-                      <Icon size={20} />
-                    </span>
-                    <div className="contact-page__heading">
-                      <p>{meta.eyebrow}</p>
-                      <h2>{contact.name}</h2>
+          <hr className="editorial-page__rule" />
+
+          {/* 01 — Direct Contact */}
+          <section className="editorial-page__section" aria-labelledby="channels-heading">
+            <SectionHeader
+              index="01"
+              label="Direct Channels"
+              title="Reach out directly"
+              headingId="channels-heading"
+            />
+
+            <ul className="editorial-contact-channels">
+              {primaryChannels.map((channel) => {
+                const meta = channelMeta[channel.name];
+                const Icon = meta.icon;
+                const isMail = channel.url.startsWith("mailto:");
+
+                return (
+                  <li key={channel.name} className="editorial-contact-channel">
+                    <div className="editorial-contact-channel__meta">
+                      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <span>{meta.label}</span>
                     </div>
-                    <span className="contact-page__arrow">
-                      <ArrowUpRight size={18} />
-                    </span>
-                  </div>
 
-                  <p className="contact-page__value">{getDisplayValue(contact.url)}</p>
-                  <p className="contact-page__note">{meta.note}</p>
-                </motion.a>
-              );
-            })}
-          </div>
+                    <div className="editorial-contact-channel__body">
+                      <h3 className="editorial-contact-channel__name">{channel.name}</h3>
+                      <p className="editorial-contact-channel__note">{meta.note}</p>
+                    </div>
 
-          <motion.aside
-            className="contact-page__aside"
-            initial={{ opacity: 0, x: 18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.24, duration: 0.5 }}
-          >
-            <div className="contact-page__aside-block">
-              <p className="contact-page__aside-label">Preferred Flow</p>
-              <h3>Choose the channel based on the conversation.</h3>
-              <ul className="contact-page__aside-list">
-                <li>Email for detailed project outreach and structured discussion.</li>
-                <li>LinkedIn for networking, student leadership, and professional opportunities.</li>
-                <li>GitHub if you want to evaluate my work style and repository discipline.</li>
-                <li>Twitter for lighter check-ins and public-facing updates.</li>
-              </ul>
+                    <div className="editorial-contact-channel__action">
+                      <a
+                        href={channel.url}
+                        className="editorial-inline-link editorial-inline-link--strong"
+                        target={isMail ? undefined : "_blank"}
+                        rel={isMail ? undefined : "noopener noreferrer"}
+                        aria-label={`${channel.name}: ${getDisplayValue(channel.url)}`}
+                      >
+                        {getDisplayValue(channel.url)}
+                        <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <hr className="editorial-page__rule" />
+
+          {/* 02 — Contact Form */}
+          <section className="editorial-page__section" aria-labelledby="contact-message-title">
+            <SectionHeader
+              index="02"
+              label="Message Form"
+              title="Send a message"
+              headingId="contact-message-title"
+            />
+
+            <ContactMessagePanel />
+          </section>
+
+          <hr className="editorial-page__rule" />
+
+          {/* 03 — Restrained Closing */}
+          <section className="editorial-contact-closing" aria-labelledby="contact-closing-heading">
+            <h2 id="contact-closing-heading" className="editorial-contact-closing__title">
+              Before reaching out, you may also want to review recent work or background.
+            </h2>
+            <div className="editorial-contact-closing__links">
+              <Link href="/projects" className="editorial-inline-link">
+                Projects archive
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link href="/achievements" className="editorial-inline-link">
+                Experience &amp; Achievements
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link href="/about" className="editorial-inline-link">
+                About
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
             </div>
-
-            <div className="contact-page__aside-block contact-page__aside-block--soft">
-              <p className="contact-page__aside-label">Availability</p>
-              <h3>Open to meaningful conversations and collaborative work.</h3>
-              <p className="contact-page__aside-copy">
-                If your idea values originality, structure, and polished execution, I&apos;d be happy to discuss it.
-              </p>
-            </div>
-          </motion.aside>
-        </motion.div>
-
-        <ContactMessagePanel />
-      </motion.section>
-    </MainLayout>
+          </section>
+        </div>
+      </MainLayout>
+    </>
   );
 }

@@ -1,0 +1,145 @@
+{
+  "paperReviewCompetition": {
+    "title": "Research Paper Review Competition",
+    "recognition": "Second Place",
+    "attribution": "Team achievement",
+    "date": "December 18, 2026",
+    "programmeContext": "ACM India Winter School 2026 — separate from the Scientific ML project/hackathon and separate from the programme completion certificate.",
+    "summary": "Achieved second place in a collaborative research paper review competition conducted during ACM India Winter School 2026. Teams were given a short, time-constrained session to analyze an assigned research paper and present their review.",
+    "contextFacts": [
+      { "label": "Participating teams", "value": "5 teams" },
+      { "label": "Participants overall", "value": "Approximately 42" },
+      { "label": "Analysis session", "value": "Approximately 30–40 minutes" },
+      { "label": "Team size", "value": "Approximately 6–7 members" }
+    ],
+    "note": "Results were announced on December 18, 2026, the final day of the Winter School. Context figures reflect approximate counts as recalled from the event."
+  },
+  "winterSchool": {
+    "programmeName": "ACM India Winter School 2026",
+    "officialTitle": "Advances in Trustworthy AI and Scientific Machine Learning",
+    "organizer": "ACM India",
+    "host": "CSIR National Institute of Data Science & AI (CSIR-NIDSA)",
+    "campus": "NAL Belur Campus, Bengaluru, Karnataka, India",
+    "venue": "Dr K S Yajnik Conference Hall, Network Building, CSIR-NIDSA",
+    "dates": "December 7–18, 2026",
+    "participation": "Selected participant; programme successfully completed",
+    "certificateStatus": "Awarded upon completion",
+    "summary": "An in-person intensive academic programme bridging scientific computing, physics-aware machine learning, and trustworthy AI—combining expert lectures, tutorials, laboratory sessions, a collaborative team project, and an institutional HPC facility visit.",
+    "format": [
+      "Daily expert lectures",
+      "Tutorials",
+      "Hands-on laboratory sessions",
+      "Collaborative team project / hackathon",
+      "Visit to the institutional High-Performance Computing facility"
+    ],
+    "coordinators": [
+      {
+        "name": "Dr. Nagarathna R",
+        "role": "Local & Academic Coordinator, Scientist D"
+      },
+      {
+        "name": "Dr. E. Rajalakshmi",
+        "role": "Local Coordinator, Scientist C"
+      }
+    ],
+    "curriculumGroups": [
+      {
+        "id": "ml-scicomp",
+        "title": "Machine Learning and Scientific Computing",
+        "topics": [
+          "Machine Learning Fundamentals",
+          "Optimization Basics",
+          "Scientific Computing",
+          "Foundation Models",
+          "MATLAB Programming"
+        ]
+      },
+      {
+        "id": "trustworthy-ai",
+        "title": "Representation and Trustworthy AI",
+        "topics": [
+          "Representation Learning",
+          "Confidence Estimation",
+          "Uncertainty Quantification",
+          "Trustworthy AI Across Domains",
+          "Explainability and Interpretability"
+        ]
+      },
+      {
+        "id": "sciml",
+        "title": "Scientific Machine Learning",
+        "topics": [
+          "Physics-Informed Neural Networks (PINNs)",
+          "Neural Operators",
+          "Learning Dynamics",
+          "Equation Discovery",
+          "Inverse Problems",
+          "Surrogate Modeling"
+        ]
+      },
+      {
+        "id": "infra",
+        "title": "Computational Infrastructure",
+        "topics": [
+          "High-Performance Computing applications",
+          "Scientific AI deployment"
+        ]
+      }
+    ]
+  },
+  "sih2024": {
+    "title": "Smart India Hackathon 2024",
+    "recognition": "Inter-College Selection Round",
+    "project": "Hybrid Rescue-Raptor",
+    "year": "2024",
+    "summary": "Collaborated on an emergency rescue robo-drone concept and technical proposal combining autonomous AI navigation, thermal imaging, and robotic arms during the inter-college selection round.",
+    "note": "Historical selection-stage concept proposal rather than a national-level award or operational drone prototype."
+  },
+  "certifications": [
+    {
+      "id": "nptel-python-ds-2026",
+      "title": "NPTEL: Python for Data Science",
+      "issuer": "IIT Madras / NPTEL",
+      "date": "February 2026",
+      "recognition": "Elite — 72%",
+      "description": "Completed the NPTEL Python for Data Science course with Elite standing."
+    },
+    {
+      "id": "ms-elevate-badges-2026",
+      "title": "Microsoft Elevate Badges",
+      "issuer": "Microsoft Elevate",
+      "date": "January 2026",
+      "topics": [
+        "Azure Cloud",
+        "Copilot AI Automation",
+        "Power BI Analytics"
+      ],
+      "description": "Earned programme badges covering Azure Cloud fundamentals, Copilot AI Automation, and Power BI Analytics during the internship period."
+    },
+    {
+      "id": "nptel-c-2025",
+      "title": "NPTEL: Programming for Problem Solving in C",
+      "issuer": "IIT Kharagpur / NPTEL",
+      "date": "May 2025",
+      "description": "Built confidence with control structures, arrays, functions, and file handling."
+    },
+    {
+      "id": "ibm-ai-fundamentals",
+      "title": "IBM SkillsBuild — AI Fundamentals",
+      "issuer": "IBM SkillsBuild",
+      "description": "Studied supervised learning, neural networks, and ethical AI principles."
+    },
+    {
+      "id": "ibm-customer-engagement-communication",
+      "title": "IBM SkillsBuild — Customer Engagement: Communication & Personality Dynamics",
+      "issuer": "IBM SkillsBuild",
+      "description": "Certified in Communication & Personality Dynamics."
+    },
+    {
+      "id": "ibm-customer-engagement-process",
+      "title": "IBM SkillsBuild — Customer Engagement: Problem Solving & Process Controls",
+      "issuer": "IBM SkillsBuild",
+      "description": "Certified in Problem Solving & Process Controls."
+    }
+  ]
+}

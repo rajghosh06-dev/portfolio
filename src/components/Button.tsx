@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 type ButtonVariant = "gradient" | "ghost" | "primary";
@@ -24,7 +23,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
-  gradient: "app-button--gradient",
+  gradient: "app-button--primary",
   ghost: "app-button--ghost",
   primary: "app-button--primary",
 };
@@ -33,7 +32,7 @@ export default function Button({
   children,
   href,
   onClick,
-  variant = "gradient",
+  variant = "primary",
   size = "md",
   className = "",
   ariaLabel,
@@ -42,55 +41,36 @@ export default function Button({
   const combinedClasses = `app-button ${sizeClasses[size]} ${variantClasses[variant]} ${className}`.trim();
   const isExternal = href ? /^(https?:|mailto:|tel:)/.test(href) : false;
 
-  const motionVariants = {
-    initial: { scale: 1 },
-    hover: { scale: 1.03 },
-    tap: { scale: 0.98 },
-  };
-
   if (href) {
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          className={combinedClasses}
+          aria-label={ariaLabel}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      );
+    }
+
     return (
-      <motion.div
-        variants={motionVariants}
-        initial="initial"
-        whileHover="hover"
-        whileTap="tap"
-      >
-        {isExternal ? (
-          <a
-            href={href}
-            className={combinedClasses}
-            aria-label={ariaLabel}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {children}
-          </a>
-        ) : (
-          <Link
-            href={href}
-            className={combinedClasses}
-            aria-label={ariaLabel}
-          >
-            {children}
-          </Link>
-        )}
-      </motion.div>
+      <Link href={href} className={combinedClasses} aria-label={ariaLabel}>
+        {children}
+      </Link>
     );
   }
 
   return (
-    <motion.button
-      variants={motionVariants}
-      initial="initial"
-      whileHover="hover"
-      whileTap="tap"
+    <button
       onClick={onClick}
       type={type}
       className={combinedClasses}
       aria-label={ariaLabel}
     >
       {children}
-    </motion.button>
+    </button>
   );
 }

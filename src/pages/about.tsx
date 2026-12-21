@@ -1,162 +1,260 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import MainLayout from "@/layouts/MainLayout";
 import Button from "@/components/Button";
-import { motion } from "framer-motion";
+import SeoHead from "@/components/SeoHead";
+import PageIntro from "@/components/editorial/PageIntro";
+import SectionHeader from "@/components/editorial/SectionHeader";
+import { academics, leadership } from "@/data/profile";
+import { skills } from "@/data/skills";
+import { siteConfig } from "@/utils/siteConfig";
 
-const expertise = [
-  "Backend Architecture & Workflow Optimization: Designing modular backend systems that are scalable, maintainable, and easy to troubleshoot.",
-  "Advanced Scripting: Proficient in Bash, Batch, and PowerShell for automating system-level tasks across Linux and Windows environments.",
-  "Version Control Discipline: Rigorous Git workflows with commits and pushes after every meaningful change for clarity and traceability.",
-  "UI/UX Workflow Design: Architecting clean, modular layouts with strong visual hierarchy and recruiter-friendly polish.",
-  "Frontend Exploration: Actively learning and applying Tailwind CSS, Next.js, and TypeScript to build modern portfolio experiences.",
+const engineeringPrinciples = [
+  {
+    title: "Modular architecture & clear boundaries",
+    detail:
+      "I prefer breaking problems into focused modules with clear responsibilities so components remain easier to read, test, and change later.",
+  },
+  {
+    title: "Debugging & root-cause investigation",
+    detail:
+      "When something fails, I try to trace the underlying cause step by step instead of patching symptoms, keeping fixes reproducible across environments.",
+  },
+  {
+    title: "Reproducible verification",
+    detail:
+      "I rely on builds, lint checks, and direct manual inspection of actual output rather than assuming a change works from code review alone.",
+  },
+  {
+    title: "Documentation & maintainability",
+    detail:
+      "Clear notes, structured data files, and consistent Git history help make projects understandable when returning to them weeks or months later.",
+  },
+  {
+    title: "Incremental refactoring",
+    detail:
+      "When updating existing work, I aim to make controlled changes that preserve working functionality while steadily improving clarity and structure.",
+  },
+  {
+    title: "Continuous learning",
+    detail:
+      "I treat coursework and personal projects as opportunities to strengthen fundamentals in systems, software design, and applied machine learning.",
+  },
 ];
-
-const philosophy = [
-  "Modular: broken into reusable, independent components.",
-  "Documented: supported by reproducible fixes that survive reboots and future changes.",
-  "Polished: demo-ready, recruiter-friendly, and aesthetically intentional.",
-  "Original: inspired by peers, but always adapted for uniqueness.",
-];
-
-const interests = [
-  "Documentation Best Practices: prioritizing clarity and reproducibility in every project.",
-  "Editor Configuration Hygiene: workspace-specific settings, linting discipline, and actionable snippets.",
-  "Benchmarking Against Peers: analyzing portfolios and synthesizing ideas while adapting them for originality.",
-  "Community Engagement: contributing to student chapters and collaborative efforts that encourage innovation.",
-];
-
-const vision = [
-  "Build a professional portfolio that reflects both technical depth and creative polish.",
-  "Contribute meaningfully to IEEE SSIT initiatives through documentation, organization, and improvements.",
-  "Develop scalable, recruiter-friendly projects that demonstrate originality and clarity.",
-  "Continue learning modern frameworks and integrating them into my workflow for innovation.",
-];
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
 
 export default function About() {
+  const canonicalUrl = `${siteConfig.url}about/`;
+
   return (
-    <MainLayout>
-      <motion.section
-        className="about-page"
-        initial="hidden"
-        animate="visible"
-        variants={sectionVariants}
-        transition={{ duration: 0.55 }}
-      >
-        <div className="about-page__intro">
-          <motion.p className="about-page__eyebrow" variants={sectionVariants} transition={{ delay: 0.05, duration: 0.45 }}>
-            About Me
-          </motion.p>
+    <>
+      <SeoHead
+        title="About — Rishit Ghosh"
+        description="About Rishit Ghosh — Aspiring Software Engineer and third-year B.Tech CSE (AI & ML) student at Geethanjali College of Engineering and Technology, Hyderabad."
+        canonicalUrl={canonicalUrl}
+        ogType="profile"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: canonicalUrl,
+          name: "About — Rishit Ghosh",
+          mainEntity: {
+            "@id": `${siteConfig.url}#person`,
+            "@type": "Person",
+            name: "Rishit Ghosh",
+            url: siteConfig.url,
+          },
+        }}
+      />
 
-          <motion.h1 className="about-page__title" variants={sectionVariants} transition={{ delay: 0.1, duration: 0.5 }}>
-            Workflow architect, student leader, and builder of polished systems.
-          </motion.h1>
+      <MainLayout>
+        <div className="editorial-page editorial-about">
+          {/* 01 — Introduction */}
+          <section aria-labelledby="about-title">
+            <PageIntro
+              index="01"
+              label="About · Aspiring Software Engineer"
+              title="Background, approach, and what I am building toward."
+              titleId="about-title"
+              lead="I'm Rishit Ghosh, a third-year B.Tech student in Computer Science and Engineering (Artificial Intelligence & Machine Learning) at Geethanjali College of Engineering and Technology, Hyderabad."
+              secondaryLead="My current focus sits at the intersection of software engineering fundamentals, applied AI and machine learning, automation, and developer tooling. I value work that is technically grounded, well-documented, and built carefully enough to remain useful over time."
+            />
+          </section>
 
-          <motion.p className="about-page__lead" variants={sectionVariants} transition={{ delay: 0.15, duration: 0.5 }}>
-            My name is <strong>Rishit Ghosh</strong>, and I am currently pursuing a <strong>B.Tech in Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning)</strong> at Geethanjali College of Engineering and Technology, Hyderabad. As a second-year student, I am deeply committed to building a strong foundation in both theoretical knowledge and practical applications of computer science.
-          </motion.p>
+          <hr className="editorial-page__rule" />
 
-          <motion.p className="about-page__lead" variants={sectionVariants} transition={{ delay: 0.2, duration: 0.5 }}>
-            I see myself as a <strong>workflow architect</strong> someone who thrives on modularity, clarity, and reproducibility. My journey is defined by persistence, originality, and a refusal to settle for mediocrity.
-          </motion.p>
-        </div>
+          {/* 02 — Academic Background */}
+          <section className="editorial-page__section" aria-labelledby="academics-heading">
+            <SectionHeader
+              index="02"
+              label="Education"
+              title="Academic background"
+              headingId="academics-heading"
+            />
 
-        <div className="about-page__grid">
-          <motion.article className="about-page__card about-page__card--wide" variants={sectionVariants} transition={{ delay: 0.08, duration: 0.5 }}>
-            <h2>Academic and Technical Background</h2>
-            <p>
-              My academic path in <strong>Artificial Intelligence and Machine Learning</strong> has exposed me to diverse domains such as data structures, algorithms, object-oriented programming, database management systems, and machine learning fundamentals.
-            </p>
-            <p>
-              I actively integrate classroom learning with real-world projects so that my knowledge is demonstrable, practical, and impactful.
-            </p>
-            <ul className="about-page__list">
-              {expertise.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </motion.article>
-
-          <motion.article className="about-page__card" variants={sectionVariants} transition={{ delay: 0.12, duration: 0.5 }}>
-            <h2>Projects and Portfolio Development</h2>
-            <p>
-              My portfolio reflects my philosophy of <strong>clarity, modularity, and originality</strong>. I rebuilt it from scratch, moving from a single-page setup to a multipage modular structure with centralized data files, scalable folder organization, and dynamic motion.
-            </p>
-            <p>
-              To me, the portfolio is not just a showcase of skills. It is a statement of identity as a developer who values polish, originality, and professional presentation.
-            </p>
-          </motion.article>
-
-          <motion.article className="about-page__card" variants={sectionVariants} transition={{ delay: 0.16, duration: 0.5 }}>
-            <h2>Leadership and Community Engagement</h2>
-            <p>
-              Since <strong>February 2026</strong>, I have been serving as the <strong>Secretary of the IEEE SSIT Student Chapter</strong>, contributing to innovation, collaboration, and professional development among peers.
-            </p>
-            <p>
-              Previously, I was a member of the <strong>OSS Club GCET</strong> until March 2026, where I contributed to open-source projects and collaborative repositories that strengthened my technical and documentation practices.
-            </p>
-          </motion.article>
-
-          <motion.article className="about-page__card about-page__card--wide" variants={sectionVariants} transition={{ delay: 0.2, duration: 0.5 }}>
-            <h2>Workflow Philosophy</h2>
-            <p>
-              What sets me apart is my methodical approach to problem-solving. I believe every workflow should be built with discipline and should remain useful long after the first draft.
-            </p>
-            <ol className="about-page__ordered">
-              {philosophy.map((item) => (
-                <li key={item}>{item}</li>
+            <ol className="editorial-timeline">
+              {academics.map((item) => (
+                <li key={`${item.level}-${item.institution}`} className="editorial-timeline__row">
+                  <div className="editorial-timeline__meta">
+                    <p className="editorial-timeline__period">{item.graduation}</p>
+                    {item.status ? (
+                      <p className="editorial-timeline__status">{item.status}</p>
+                    ) : null}
+                  </div>
+                  <div className="editorial-timeline__body">
+                    <h3 className="editorial-timeline__title">{item.level}</h3>
+                    <p className="editorial-timeline__org">{item.institution}</p>
+                    <p className="editorial-timeline__location">{item.location}</p>
+                  </div>
+                </li>
               ))}
             </ol>
-            <p>
-              I reject barebones or cluttered designs, preferring systems that balance minimalism with dynamic motion. My troubleshooting style is patient and persistent: I trace root causes, validate fixes stepwise, and adapt commands across environments to ensure reproducibility.
-            </p>
-          </motion.article>
+          </section>
 
-          <motion.article className="about-page__card" variants={sectionVariants} transition={{ delay: 0.24, duration: 0.5 }}>
-            <h2>Personal Identity and Interests</h2>
-            <p>
-              Beyond technical skills, I am passionate about <strong>open-source contribution, workflow optimization, and professional portfolio design</strong>. I enjoy iterating on terminal visuals, logos, and splash screens with equal focus on correctness and aesthetics.
+          <hr className="editorial-page__rule" />
+
+          {/* 03 — Engineering Approach */}
+          <section className="editorial-page__section" aria-labelledby="approach-heading">
+            <SectionHeader
+              index="03"
+              label="Practice"
+              title="Engineering approach"
+              headingId="approach-heading"
+            />
+
+            <p className="editorial-about__prose">
+              Most of what I know comes from pairing coursework with small, concrete builds—writing
+              code, debugging edge cases, documenting decisions, and iterating when the first draft
+              falls short. These are the habits I try to bring to every repository:
             </p>
-            <ul className="about-page__list">
-              {interests.map((item) => (
-                <li key={item}>{item}</li>
+
+            <dl className="editorial-principles">
+              {engineeringPrinciples.map((principle) => (
+                <div key={principle.title} className="editorial-principles__item">
+                  <dt>{principle.title}</dt>
+                  <dd>{principle.detail}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="editorial-ai-transparency">
+              <h3 className="editorial-ai-transparency__title">AI-Assisted Development</h3>
+              <p className="editorial-ai-transparency__text">
+                AI tools and coding assistants have supported development across most of my
+                projects. Their role varies depending on the problem and project requirements. I
+                aim to understand the systems being built, direct the development process,
+                evaluate implementations, and validate the resulting work rather than imply that
+                all code was manually authored.
+              </p>
+              <p className="editorial-ai-transparency__note">
+                AI-assisted development describes how a project was built; AI-powered
+                functionality describes what the software does.
+              </p>
+            </div>
+          </section>
+
+          <hr className="editorial-page__rule" />
+
+          {/* 04 — Technical Foundation */}
+          <section className="editorial-page__section" aria-labelledby="foundation-heading">
+            <SectionHeader
+              index="04"
+              label="Foundation"
+              title="Technical foundation"
+              headingId="foundation-heading"
+              action={
+                <Link href="/achievements#credentials-heading" className="editorial-inline-link">
+                  View experience &amp; achievements
+                  <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              }
+            />
+
+            <p className="editorial-about__prose">
+              The languages and core areas below reflect an evolving student foundation applied
+              across coursework, scripts, and academic projects—not fixed proficiency ratings.
+            </p>
+
+            <ul className="editorial-stack-list">
+              {skills.map((skill) => (
+                <li key={skill.name} className="editorial-stack-list__row">
+                  <h3 className="editorial-stack-list__name">{skill.name}</h3>
+                  <div className="editorial-stack-list__detail">
+                    <p className="editorial-stack-list__desc">{skill.description}</p>
+                    <p className="editorial-stack-list__areas">{skill.areas.join(" · ")}</p>
+                  </div>
+                </li>
               ))}
             </ul>
-          </motion.article>
+          </section>
 
-          <motion.article className="about-page__card" variants={sectionVariants} transition={{ delay: 0.28, duration: 0.5 }}>
-            <h2>Character and Vision</h2>
-            <p>
-              I am a <strong>perfectionist with resilience</strong>. If something lacks professional polish, I am willing to scrap and rebuild it until it meets my standards.
+          <hr className="editorial-page__rule" />
+
+          {/* 05 — Leadership & Community */}
+          <section className="editorial-page__section" aria-labelledby="leadership-heading">
+            <SectionHeader
+              index="05"
+              label="Community"
+              title="Leadership and community"
+              headingId="leadership-heading"
+            />
+
+            <p className="editorial-about__prose">
+              Student chapter leadership and club participation are listed separately from academic
+              projects and professional employment.
             </p>
-            <ul className="about-page__list">
-              {vision.map((item) => (
-                <li key={item}>{item}</li>
+
+            <ul className="editorial-leadership">
+              {leadership.map((item) => (
+                <li key={`${item.organization}-${item.role}`} className="editorial-leadership__row">
+                  <div className="editorial-leadership__meta">
+                    <p className="editorial-leadership__period">{item.period}</p>
+                    <span
+                      className={`editorial-status-tag ${
+                        item.status === "Current" ? "editorial-status-tag--current" : ""
+                      }`.trim()}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <div className="editorial-leadership__body">
+                    <h3 className="editorial-leadership__title">{item.organization}</h3>
+                    <p className="editorial-leadership__role">{item.role}</p>
+                    <p className="editorial-leadership__summary">{item.summary}</p>
+                    {item.note ? <p className="editorial-leadership__note">{item.note}</p> : null}
+                  </div>
+                </li>
               ))}
             </ul>
-          </motion.article>
+          </section>
+
+          <hr className="editorial-page__rule" />
+
+          {/* 06 — Closing */}
+          <section className="editorial-page__closing" aria-labelledby="about-closing-heading">
+            <div className="editorial-page__closing-copy">
+              <p className="editorial-sec-head__index">06 / Next</p>
+              <h2 id="about-closing-heading" className="editorial-page__closing-title">
+                Exploring how clear software engineering and practical AI work come together.
+              </h2>
+              <p className="editorial-page__closing-text">
+                If you would like to review current work or discuss a student collaboration,
+                project, or engineering opportunity, feel free to explore the archive or reach out.
+              </p>
+            </div>
+            <div className="editorial-page__closing-actions">
+              <Button href="/projects" variant="primary" size="md" ariaLabel="Browse projects">
+                <span className="editorial-home__btn-label">
+                  View Projects
+                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+              </Button>
+              <Button href="/contact" variant="ghost" size="md" ariaLabel="Contact Rishit Ghosh">
+                Get in Touch
+              </Button>
+            </div>
+          </section>
         </div>
-
-        <motion.article className="about-page__closing" variants={sectionVariants} transition={{ delay: 0.32, duration: 0.55 }}>
-          <h2>Closing Statement</h2>
-          <p>
-            My journey is defined by a balance of <strong>discipline, creativity, and originality</strong>. I thrive on modularity, clarity, and reproducibility, and I am deeply invested in building systems that reflect professional polish and personal identity.
-          </p>
-          <p>
-            Whether it is backend architecture, frontend design, or leadership in student chapters, I approach every challenge with persistence, adaptability, and a commitment to excellence. My portfolio is not just a collection of projects it is a reflection of who I am: a detail-oriented, resilient, and community-minded engineer determined to create solutions that stand out for their clarity, elegance, and originality.
-          </p>
-        </motion.article>
-
-        <motion.div className="about-page__cta" variants={sectionVariants} transition={{ delay: 0.38, duration: 0.55 }}>
-          <p>Interested in collaborating, building, or discussing workflow design and engineering?</p>
-          <Button href="/contact" variant="gradient" size="lg">
-            Get in Touch
-          </Button>
-        </motion.div>
-      </motion.section>
-    </MainLayout>
+      </MainLayout>
+    </>
   );
 }
