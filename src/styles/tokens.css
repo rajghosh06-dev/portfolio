@@ -1,0 +1,121 @@
+/*
+ * Portfolio V3 — Sage & Graphite Editorial Design Tokens
+ * Single source of truth for palette, typography, spacing, layout, radii, elevation, and motion.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-display: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Light Theme (Default) */
+  --color-bg: #F7F5F0;
+  --color-surface: #FFFEFA;
+  --color-surface-alt: #EFECE4;
+  --color-surface-hover: #EAE6DC;
+
+  --color-text-primary: #141715;
+  --color-text-secondary: #69736B;
+  --color-text-muted-strong: #566058; /* >= 6:1 on canvas for micro labels/captions */
+  --color-text-inverse: #FFFEFA;
+
+  --color-accent: #3B5E4A;
+  --color-accent-hover: #2E4B3A;
+  --color-accent-tint: #E6EFE9;
+  --color-accent-ink: #2B4A38;
+
+  --color-accent-secondary: #8E5233;
+  --color-accent-secondary-tint: #F4E9E1;
+  --color-accent-secondary-ink: #7A4327;
+
+  --color-border: #E5E1D8;
+  --color-border-strong: #868D84; /* >= 3.1:1 UI control boundary (WCAG 1.4.11) */
+  --color-focus: #2F5D46;
+
+  /* Layout & Spacing (4px base) */
+  --container-max: 70rem;          /* 1120px */
+  --container-reading: 42.5rem;    /* ~680px */
+  --nav-height: 4rem;              /* 64px */
+  --gutter-x: clamp(1.25rem, 4vw, 3rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Corner Radii (restrained editorial system) */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Elevation (flat, honest surfaces) */
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px rgba(20, 23, 21, 0.05);
+  --shadow-menu: 0 10px 28px rgba(20, 23, 21, 0.09);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 380ms;
+
+  /* Legacy site variables kept harmless if referenced */
+  --btn-grad-start: #3B5E4A;
+  --btn-grad-end: #2E4B3A;
+  --btn-grad-hover-start: #2E4B3A;
+  --btn-grad-hover-end: #243C2E;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+/* Dark Theme */
+html.dark {
+  color-scheme: dark;
+
+  --color-bg: #141715;
+  --color-surface: #1D2420;
+  --color-surface-alt: #242C27;
+  --color-surface-hover: #2A342E;
+
+  --color-text-primary: #F7F5F0;
+  --color-text-secondary: #A5ADA3;
+  --color-text-muted-strong: #B6BEB4;
+  --color-text-inverse: #141715;
+
+  --color-accent: #84AB93;
+  --color-accent-hover: #9BBDA8;
+  --color-accent-tint: #1E2C24;
+  --color-accent-ink: #A3C6B0;
+
+  --color-accent-secondary: #C98D68;
+  --color-accent-secondary-tint: #2B211B;
+  --color-accent-secondary-ink: #DFAA88;
+
+  --color-border: #353F37;
+  --color-border-strong: #626E66; /* >= 3.09:1 on surface (WCAG 1.4.11) */
+  --color-focus: #92BEA3;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  --btn-grad-start: #84AB93;
+  --btn-grad-end: #9BBDA8;
+  --btn-grad-hover-start: #9BBDA8;
+  --btn-grad-hover-end: #B1CEBC;
+}

@@ -1,15 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  CheckCircle2,
-  LoaderCircle,
-  Mail,
-  Orbit,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  TriangleAlert,
-} from "lucide-react";
+import { CheckCircle2, LoaderCircle, Mail, Send, TriangleAlert } from "lucide-react";
 import { contactFormConfig } from "@/data/contact";
 
 type FormValues = {
@@ -29,17 +19,10 @@ const INITIAL_FORM: FormValues = {
   message: "",
 };
 
-const inquiryTracks = [
-  "Project build",
-  "Collaboration",
-  "Hackathon",
-  "Student initiative",
-];
-
 const messageChecklist = [
-  "Share the idea, goal, or problem you want to solve.",
-  "Add timelines, scope, or the kind of help you need.",
-  "Leave a working email so I can reply with context.",
+  "Include the topic, project, or question you want to discuss.",
+  "Share relevant timelines, context, or repository links.",
+  "Provide a working email address for a reply.",
 ];
 
 function isValidEmail(email: string) {
@@ -163,8 +146,8 @@ export default function ContactMessagePanel() {
 
   const deliveryLabel = googleFormsReady ? "Google Forms connected" : "Email backup available";
   const deliveryCopy = googleFormsReady
-    ? "Messages are routed into your Google Form responses while the visitor remains on the portfolio."
-    : "If Google Forms is unavailable, the contact flow can still continue through a prefilled email draft.";
+    ? "Submissions are posted to Google Forms via a hidden iframe while you stay on this page. If confirmation times out after 5 seconds, a prefilled email draft opens as backup."
+    : "If Google Forms is unavailable, the form opens a prefilled email draft in your default mail client.";
 
   const handleFieldChange =
     (field: keyof FormValues) =>
@@ -241,169 +224,162 @@ export default function ContactMessagePanel() {
   };
 
   return (
-    <motion.section
-      className="contact-page__composer"
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.28, duration: 0.55 }}
-      aria-labelledby="contact-message-title"
-    >
-      <div className="contact-page__composer-shell">
-        <div className="contact-page__composer-glow" aria-hidden="true" />
-
-        <div className="contact-page__signal-panel">
-          <span className="contact-page__signal-pill">
-            <Sparkles size={14} />
-            Get In Touch
-          </span>
-
-          <h2 id="contact-message-title" className="contact-page__signal-title">
-            Build the first message right here.
-          </h2>
-
-          <p className="contact-page__signal-copy">
-            This is a custom contact composer for your portfolio, designed to feel more premium than a generic form while still staying practical for GitHub Pages.
-          </p>
-
-          <div className="contact-page__signal-tags" aria-label="Conversation lanes">
-            {inquiryTracks.map((track) => (
-              <span key={track} className="contact-page__signal-tag">
-                {track}
-              </span>
-            ))}
-          </div>
-
-          <div className="contact-page__signal-status">
-            <div className="contact-page__signal-status-icon">
-              <Orbit size={18} />
-            </div>
-            <div>
-              <p>{deliveryLabel}</p>
-              <span>{deliveryCopy}</span>
-            </div>
-          </div>
-
-          <div className="contact-page__signal-steps">
-            {messageChecklist.map((item, index) => (
-              <div key={item} className="contact-page__signal-step">
-                <span>{index + 1}</span>
-                <p>{item}</p>
-              </div>
-            ))}
-          </div>
+    <div className="editorial-contact-composer">
+      <aside className="editorial-contact-info" aria-label="Delivery details and guidance">
+        <div className="editorial-contact-info__block">
+          <p className="editorial-contact-info__label">Delivery</p>
+          <p className="editorial-contact-info__heading">{deliveryLabel}</p>
+          <p className="editorial-contact-info__copy">{deliveryCopy}</p>
         </div>
 
-        <div className="contact-page__form-shell">
-          <div className="contact-page__form-head">
-            <div>
-              <p className="contact-page__form-kicker">Message Composer</p>
-              <h3 className="contact-page__form-title">Send a polished first touchpoint.</h3>
+        <div className="editorial-contact-info__block">
+          <p className="editorial-contact-info__label">Helpful Context</p>
+          <ul className="editorial-contact-checklist">
+            {messageChecklist.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div className="editorial-contact-form-wrap">
+        <form className="editorial-form" onSubmit={handleSubmit} noValidate>
+          <div className="editorial-form__grid">
+            <div className="editorial-field">
+              <label htmlFor="contact-name" className="editorial-field__label">
+                Name <span className="editorial-field__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                autoComplete="name"
+                required
+                className={`editorial-field__input ${
+                  errors.name ? "editorial-field__input--error" : ""
+                }`.trim()}
+                placeholder="Your full name"
+                value={values.name}
+                onChange={handleFieldChange("name")}
+                aria-invalid={errors.name ? "true" : "false"}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
+              />
+              {errors.name ? (
+                <span id="contact-name-error" className="editorial-field__error" role="alert">
+                  {errors.name}
+                </span>
+              ) : null}
             </div>
 
-            <div className="contact-page__form-badges" aria-hidden="true">
-              <span>
-                <ShieldCheck size={15} />
-                Human-first
-              </span>
-              <span>
-                <Mail size={15} />
-                Reply-ready
-              </span>
+            <div className="editorial-field">
+              <label htmlFor="contact-email" className="editorial-field__label">
+                Email <span className="editorial-field__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                className={`editorial-field__input ${
+                  errors.email ? "editorial-field__input--error" : ""
+                }`.trim()}
+                placeholder="you@example.com"
+                value={values.email}
+                onChange={handleFieldChange("email")}
+                aria-invalid={errors.email ? "true" : "false"}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
+              />
+              {errors.email ? (
+                <span id="contact-email-error" className="editorial-field__error" role="alert">
+                  {errors.email}
+                </span>
+              ) : null}
+            </div>
+
+            <div className="editorial-field editorial-field--wide">
+              <label htmlFor="contact-subject" className="editorial-field__label">
+                Subject <span className="editorial-field__opt">(optional)</span>
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                className="editorial-field__input"
+                placeholder="Project discussion, collaboration, internship..."
+                value={values.subject}
+                onChange={handleFieldChange("subject")}
+              />
+            </div>
+
+            <div className="editorial-field editorial-field--wide">
+              <label htmlFor="contact-message" className="editorial-field__label">
+                Message <span className="editorial-field__req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={6}
+                className={`editorial-field__input editorial-field__textarea ${
+                  errors.message ? "editorial-field__input--error" : ""
+                }`.trim()}
+                placeholder="Share details about your inquiry, project, or question..."
+                value={values.message}
+                onChange={handleFieldChange("message")}
+                aria-invalid={errors.message ? "true" : "false"}
+                aria-describedby={
+                  errors.message ? "contact-message-error" : "contact-message-hint"
+                }
+              />
+              {errors.message ? (
+                <span id="contact-message-error" className="editorial-field__error" role="alert">
+                  {errors.message}
+                </span>
+              ) : (
+                <span id="contact-message-hint" className="editorial-field__hint">
+                  Required fields are marked with *.
+                </span>
+              )}
             </div>
           </div>
 
-          <p className="contact-page__form-lead">
-            Share enough context for a thoughtful response. I typically reply within about one week. The form is styled to adapt across light mode, dark mode, and your beta Glass Mode.
-          </p>
+          <div className="editorial-form__actions">
+            <button
+              type="submit"
+              className="editorial-form__submit"
+              disabled={submitState === "submitting"}
+            >
+              {submitState === "submitting" ? (
+                <LoaderCircle size={16} className="contact-page__spin" aria-hidden="true" />
+              ) : (
+                <Send size={16} strokeWidth={1.75} aria-hidden="true" />
+              )}
+              <span>{googleFormsReady ? "Send Message" : "Open Email Draft"}</span>
+            </button>
 
-          <form className="contact-page__form" onSubmit={handleSubmit} noValidate>
-            <div className="contact-page__form-grid">
-              <label className="contact-page__field">
-                <span className="contact-page__field-label">Name</span>
-                <input
-                  type="text"
-                  name="name"
-                  className="contact-page__field-input"
-                  placeholder="Your full name"
-                  value={values.name}
-                  onChange={handleFieldChange("name")}
-                  aria-invalid={errors.name ? "true" : "false"}
-                />
-                {errors.name ? <span className="contact-page__field-error">{errors.name}</span> : null}
-              </label>
+            <p className="editorial-form__transport">
+              {googleFormsReady
+                ? "Static-site compatible · Google Forms transport"
+                : "Prefilled email draft fallback"}
+            </p>
+          </div>
 
-              <label className="contact-page__field">
-                <span className="contact-page__field-label">Email</span>
-                <input
-                  type="email"
-                  name="email"
-                  className="contact-page__field-input"
-                  placeholder="you@example.com"
-                  value={values.email}
-                  onChange={handleFieldChange("email")}
-                  aria-invalid={errors.email ? "true" : "false"}
-                />
-                {errors.email ? <span className="contact-page__field-error">{errors.email}</span> : null}
-              </label>
-
-              <label className="contact-page__field contact-page__field--wide">
-                <span className="contact-page__field-label">Subject</span>
-                <input
-                  type="text"
-                  name="subject"
-                  className="contact-page__field-input"
-                  placeholder="Project idea, opportunity, feedback, collaboration..."
-                  value={values.subject}
-                  onChange={handleFieldChange("subject")}
-                />
-              </label>
-
-              <label className="contact-page__field contact-page__field--wide">
-                <span className="contact-page__field-label">Message</span>
-                <textarea
-                  name="message"
-                  className="contact-page__field-input contact-page__field-textarea"
-                  placeholder="Tell me about your idea, goal, timeline, or what kind of collaboration you have in mind..."
-                  value={values.message}
-                  onChange={handleFieldChange("message")}
-                  aria-invalid={errors.message ? "true" : "false"}
-                />
-                {errors.message ? (
-                  <span className="contact-page__field-error">{errors.message}</span>
-                ) : (
-                  <span className="contact-page__field-hint">
-                    A concise, high-context message usually helps me respond more clearly and promptly.
-                  </span>
-                )}
-              </label>
-            </div>
-
-            <div className="contact-page__form-actions">
-              <button
-                type="submit"
-                className="contact-page__form-submit"
-                disabled={submitState === "submitting"}
-              >
-                {submitState === "submitting" ? <LoaderCircle size={18} className="contact-page__spin" /> : <Send size={18} />}
-                <span>{googleFormsReady ? "Send Message" : "Open Email Draft"}</span>
-              </button>
-
-              <div className="contact-page__form-meta">
-                <p>Static-site compatible</p>
-                <span>{googleFormsReady ? "Google Forms response capture" : "Ready for Google Forms or mail fallback"}</span>
-              </div>
-            </div>
-
-            <div className={`contact-page__form-status contact-page__form-status--${submitState}`} role="status" aria-live="polite">
-              {submitState === "success" ? <CheckCircle2 size={17} /> : null}
-              {submitState === "error" ? <TriangleAlert size={17} /> : null}
-              {submitState === "fallback" ? <Mail size={17} /> : null}
-              {submitState === "submitting" ? <LoaderCircle size={17} className="contact-page__spin" /> : null}
-              <span>{statusMessage}</span>
-            </div>
-          </form>
-        </div>
+          <div
+            className={`editorial-form__status editorial-form__status--${submitState}`}
+            role="status"
+            aria-live="polite"
+          >
+            {submitState === "success" ? <CheckCircle2 size={16} aria-hidden="true" /> : null}
+            {submitState === "error" ? <TriangleAlert size={16} aria-hidden="true" /> : null}
+            {submitState === "fallback" ? <Mail size={16} aria-hidden="true" /> : null}
+            {submitState === "submitting" ? (
+              <LoaderCircle size={16} className="contact-page__spin" aria-hidden="true" />
+            ) : null}
+            <span>{statusMessage}</span>
+          </div>
+        </form>
       </div>
-    </motion.section>
+    </div>
   );
 }

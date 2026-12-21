@@ -1,299 +1,291 @@
-"use client";
 import Link from "next/link";
-import Head from "next/head";
-import { siteConfig } from "../utils/siteConfig";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Award,
-  BookOpenCheck,
-  BriefcaseBusiness,
-  FolderCode,
-  Github,
-  GraduationCap,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import MainLayout from "@/layouts/MainLayout";
 import Button from "@/components/Button";
-import { homeEducationBoard, homeProfileCard } from "@/data/home";
-import { academics, certifications, experiences, workshops } from "@/data/profile";
-import { projects } from "@/data/projects";
-import { skills } from "@/data/skills";
+import SeoHead from "@/components/SeoHead";
 import ProtectedImage from "@/security/ProtectedImage";
+import { academics } from "@/data/profile";
+import { currentlyBuildingProjects, projects, projects2026 } from "@/data/projects";
+import { siteConfig } from "@/utils/siteConfig";
 import profileImage from "../../private/Rishitghosh_formal.jpeg";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+const primaryAcademic = academics[0];
 
-const snapshotCards = [
-  { title: "Projects", value: `${projects.length} featured builds`, icon: FolderCode },
-  { title: "Skills", value: `${skills.length} focus areas`, icon: Workflow },
-  { title: "Learning", value: `${certifications.length + workshops.length} milestones`, icon: Award },
+const focusAreas = [
+  {
+    index: "01",
+    title: "Software Engineering",
+    description:
+      "Designing modular, readable systems with clear boundaries, typed interfaces, and disciplined version control.",
+  },
+  {
+    index: "02",
+    title: "Applied AI & ML",
+    description:
+      "Exploring classical problem solving, machine learning fundamentals, uncertainty-aware modeling, and interpretable workflows.",
+  },
+  {
+    index: "03",
+    title: "Developer Tooling & Systems",
+    description:
+      "Building practical automation scripts, Linux-friendly workflows, and maintainable documentation that ages well.",
+  },
 ];
 
-const primaryAcademic = academics[0];
-const featuredProjects = projects.slice(0, 4);
-const featuredCredentials = [...certifications.slice(0, 2), ...workshops.slice(0, 2)];
+const easeEditorial = [0.22, 1, 0.36, 1] as const;
 
 export default function Home() {
   return (
     <>
-      <Head>
-        <title>{siteConfig.title}</title>
-        <meta name="description" content={siteConfig.description} />
-        <meta property="og:title" content={siteConfig.title} />
-        <meta property="og:description" content={siteConfig.description} />
-        <meta property="og:image" content={siteConfig.url + siteConfig.ogImage} />
-        <meta property="og:url" content={siteConfig.url} />
-        <meta property="og:type" content="website" />
-        <meta name="author" content={siteConfig.author} />
-      </Head>
+      <SeoHead
+        title="Rishit Ghosh — Aspiring Software Engineer | AI & ML Student"
+        description="Portfolio of Rishit Ghosh, a third-year B.Tech CSE (AI & ML) student at Geethanjali College of Engineering and Technology, Hyderabad. Focused on software engineering, applied AI/ML, developer tooling, and structured systems."
+        canonicalUrl={siteConfig.url}
+        ogType="website"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": `${siteConfig.url}#person`,
+              name: "Rishit Ghosh",
+              url: siteConfig.url,
+              sameAs: [
+                "https://github.com/rajghosh06-dev",
+                "https://www.linkedin.com/in/rajghosh06/",
+              ],
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "Geethanjali College of Engineering and Technology",
+              },
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${siteConfig.url}#website`,
+              name: "Rishit Ghosh — Portfolio",
+              url: siteConfig.url,
+              publisher: { "@id": `${siteConfig.url}#person` },
+            },
+          ],
+        }}
+      />
+
       <MainLayout>
-        <motion.section className="home-page" initial="hidden" animate="visible" variants={fadeInUp}>
-          <div className="home-page__shell">
-            <div className="home-page__hero-grid">
-              <motion.div className="home-page__hero-copy" variants={fadeInUp} transition={{ duration: 0.55 }}>
-                <motion.div
-                  className="home-page__eyebrow"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08, duration: 0.45 }}
-                >
-                  <span className="home-page__eyebrow-dot" />
-                  AI & ML Student | Workflow Architect
-                </motion.div>
+        <div className="editorial-home">
+          {/* Section 01: Editorial Hero */}
+          <section className="editorial-home__hero" aria-labelledby="hero-heading">
+            <motion.div
+              className="editorial-home__hero-copy"
+              initial={{ opacity: 1, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, ease: easeEditorial }}
+            >
+              <p className="editorial-home__eyebrow">
+                <span className="editorial-home__eyebrow-accent">01</span>
+                <span className="editorial-home__eyebrow-sep" aria-hidden="true">/</span>
+                Aspiring Software Engineer · AI &amp; ML Student
+              </p>
 
-                <motion.h1 className="home-page__headline" variants={fadeInUp} transition={{ delay: 0.12, duration: 0.55 }}>
-                  Building clear systems,
-                  <span>thoughtful workflows,</span>
-                  and polished presentation.
-                </motion.h1>
+              <h1 id="hero-heading" className="editorial-home__headline">
+                Rishit Ghosh
+              </h1>
 
-                <motion.p className="home-page__lead" variants={fadeInUp} transition={{ delay: 0.18, duration: 0.55 }}>
-                  I&apos;m <strong>Rishit Ghosh</strong>, a B.Tech CSE (AI &amp; ML) student at{" "}
-                  <strong>{primaryAcademic.institution}</strong> in Hyderabad. I enjoy turning ideas into structured
-                  projects, clean interfaces, and developer-friendly systems with a strong focus on clarity, modularity,
-                  and execution.
-                </motion.p>
+              <p className="editorial-home__statement">
+                Building clear software systems, practical ML workflows, and maintainable developer tools.
+              </p>
 
-                <motion.div className="home-page__cta-row" variants={fadeInUp} transition={{ delay: 0.24, duration: 0.55 }}>
-                  <Button href="/projects" variant="gradient" size="lg" ariaLabel="View my projects">
+              <p className="editorial-home__lead">
+                I&apos;m a third-year B.Tech CSE (AI &amp; ML) student at{" "}
+                {primaryAcademic.institution}, Hyderabad. I care about readable
+                architecture, applied machine learning, automation, and honest technical
+                documentation.
+              </p>
+
+              <div className="editorial-home__cta-row">
+                <Button href="/projects" variant="primary" size="md" ariaLabel="Explore projects">
+                  <span className="editorial-home__btn-label">
                     View Projects
-                  </Button>
-                  <Button href="/skills" variant="ghost" size="lg" ariaLabel="View my skills and foundation">
-                    Explore Skills
-                  </Button>
-                  <Button href="https://github.com/rajghosh06-dev" variant="ghost" size="lg" ariaLabel="Visit my GitHub profile">
-                    <span className="home-page__button-with-icon">
-                      <Github size={18} />
-                      GitHub Profile
-                    </span>
-                  </Button>
-                </motion.div>
+                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                </Button>
+                <Button href="/contact" variant="ghost" size="md" ariaLabel="Contact Rishit Ghosh">
+                  Get in Touch
+                </Button>
+                <a
+                  href="https://github.com/rajghosh06-dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-home__text-link"
+                >
+                  GitHub
+                  <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
 
-                <motion.div className="home-page__snapshot-row" variants={fadeInUp} transition={{ delay: 0.28, duration: 0.55 }}>
-                  {snapshotCards.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title} className="home-page__snapshot-card">
-                        <span className="home-page__snapshot-icon">
-                          <Icon size={18} />
-                        </span>
-                        <div>
-                          <p>{item.title}</p>
-                          <strong>{item.value}</strong>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </motion.div>
-              </motion.div>
-
-              <motion.div
-                className="home-page__hero-board"
-                initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.18, duration: 0.7 }}
-              >
-                <div className="home-page__hero-board-glow" />
-                <div className="home-page__hero-stack">
-                  <div className="home-page__profile-card">
-                    <div className="home-page__profile-media">
-                      <ProtectedImage
-                        src={profileImage}
-                        alt="Formal portrait of Rishit Ghosh"
-                        wrapperClassName="home-page__profile-photo-shell"
-                        className="home-page__profile-photo"
-                        priority
-                      />
-                    </div>
-
-                    <div className="home-page__profile-copy">
-                      <p className="home-page__profile-eyebrow">{homeProfileCard.eyebrow}</p>
-                      <h2>Rishit Ghosh</h2>
-                      <p className="home-page__profile-description">
-                        Student engineer focused on structured systems, polished presentation, and thoughtful execution.
-                      </p>
-                      <div className="home-page__profile-tags">
-                        <span>Hyderabad</span>
-                        <span>AI &amp; ML</span>
-                        <span>Workflow-driven</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="home-page__hero-board-card">
-                    <div className="home-page__board-topline">
-                      <span className="home-page__board-status">
-                        <span className="home-page__board-status-dot" />
-                        {homeEducationBoard.statusLabel}
-                      </span>
-                      <strong>{primaryAcademic.graduation.replace("Expected Graduation: ", "Expected ")}</strong>
-                    </div>
-
-                    <div className="home-page__board-education">
-                      <div className="home-page__board-badge">
-                        <GraduationCap size={24} />
-                      </div>
-                      <div>
-                        <p>{primaryAcademic.level}</p>
-                        <h2>{primaryAcademic.institution}</h2>
-                        <span>{primaryAcademic.location}</span>
-                      </div>
-                    </div>
-
-                    <div className="home-page__board-skill-cloud">
-                      {skills.map((skill) => (
-                        <span key={skill.name}>{skill.name}</span>
-                      ))}
-                    </div>
-
-                    <div className="home-page__board-columns">
-                      <div className="home-page__board-block">
-                        <div className="home-page__board-block-top">
-                          <BookOpenCheck size={18} />
-                          <strong>{homeEducationBoard.experienceLabel}</strong>
-                        </div>
-                        <h3>{experiences[0].title}</h3>
-                        <p>{experiences[0].details[0]}</p>
-                      </div>
-
-                      <div className="home-page__board-block home-page__board-block--soft">
-                        <div className="home-page__board-block-top">
-                          <Sparkles size={18} />
-                          <strong>{homeEducationBoard.learningLabel}</strong>
-                        </div>
-                        <ul>
-                          {featuredCredentials.map((item) => (
-                            <li key={item.title}>{item.title}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+              <dl className="editorial-home__facts">
+                <div className="editorial-home__fact">
+                  <dt>Academic Status</dt>
+                  <dd>3rd Year, Sem 2 · Expected 2028</dd>
                 </div>
-              </motion.div>
+                <div className="editorial-home__fact">
+                  <dt>Location</dt>
+                  <dd>Hyderabad, India</dd>
+                </div>
+                <div className="editorial-home__fact">
+                  <dt>Institution</dt>
+                  <dd>GCET, Hyderabad</dd>
+                </div>
+              </dl>
+            </motion.div>
+
+            <motion.figure
+              className="editorial-home__portrait-wrap"
+              initial={{ opacity: 1, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.06, ease: easeEditorial }}
+            >
+              <div className="editorial-home__portrait-frame">
+                <ProtectedImage
+                  src={profileImage}
+                  alt="Formal portrait of Rishit Ghosh"
+                  wrapperClassName="editorial-home__portrait-shell"
+                  className="editorial-home__portrait-img"
+                  priority
+                  sizes="(max-width: 768px) 280px, 340px"
+                />
+              </div>
+              <figcaption className="editorial-home__portrait-caption">
+                <span>B.Tech CSE (AI &amp; ML)</span>
+                <span aria-hidden="true">·</span>
+                <span>Class of 2028</span>
+              </figcaption>
+            </motion.figure>
+          </section>
+
+          <hr className="editorial-home__rule" />
+
+          {/* Section 02: Core Focus & Interests */}
+          <section className="editorial-home__section" aria-labelledby="focus-heading">
+            <div className="editorial-home__section-head">
+              <div>
+                <p className="editorial-home__section-index">02 / Focus Areas</p>
+                <h2 id="focus-heading" className="editorial-home__section-title">
+                  What I work on and study
+                </h2>
+              </div>
+              <Link href="/about" className="editorial-home__inline-link">
+                More about me
+                <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
             </div>
 
-            <motion.section
-              className="home-page__content-grid"
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.32, duration: 0.6 }}
-            >
-              <article className="home-page__feature-card home-page__feature-card--projects">
-                <div className="home-page__section-heading">
-                  <div>
-                    <p>Selected Projects</p>
-                    <h2>Work that reflects my technical range</h2>
-                  </div>
-                  <Link href="/projects" className="home-page__section-link">
-                    <span>
-                      See projects
-                      <ArrowRight size={16} />
+            <div className="editorial-home__focus-grid">
+              {focusAreas.map((area) => (
+                <article key={area.index} className="editorial-home__focus-item">
+                  <span className="editorial-home__focus-num">{area.index}</span>
+                  <h3>{area.title}</h3>
+                  <p>{area.description}</p>
+                </article>
+              ))}
+            </div>
+
+            <p className="editorial-home__research-note">
+              Internships, ACM India Winter School 2026, competition recognition, and credentials —{" "}
+              <Link href="/achievements" className="editorial-inline-link">
+                View Experience &amp; Achievements
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </p>
+          </section>
+
+          <hr className="editorial-home__rule" />
+
+          {/* Section 03: Selected Work Preview */}
+          <section className="editorial-home__section" aria-labelledby="selected-heading">
+            <div className="editorial-home__section-head">
+              <div>
+                <p className="editorial-home__section-index">03 / Selected Work</p>
+                <h2 id="selected-heading" className="editorial-home__section-title">
+                  Current build &amp; recent projects
+                </h2>
+              </div>
+              <Link href="/projects" className="editorial-home__inline-link">
+                Open chronological archive
+                <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <p className="editorial-home__section-note">
+              Highlighting AXORA Desktop alongside selected 2026 academic, hackathon, and
+              internship work. Browse the full {projects.length}-project archive for personal
+              projects, 2024–2026 timelines, foundational coursework, and supporting tooling.
+            </p>
+
+            <ul className="editorial-home__project-list">
+              {[
+                ...currentlyBuildingProjects,
+                ...projects2026.filter(
+                  (p) =>
+                    p.slug === "urban-air-quality-analysis" ||
+                    p.slug === "aeroload-ai" ||
+                    p.slug === "nexus-ai-workspace"
+                ),
+              ].map((project) => (
+                <li key={project.slug} className="editorial-home__project-row">
+                  <div className="editorial-home__project-meta">
+                    <span className="editorial-home__project-cat">
+                      {project.timelineGroup === "currently-building"
+                        ? "Currently Building"
+                        : `${project.classification} · ${project.timeframe}`}
                     </span>
-                  </Link>
-                </div>
-
-                <div className="home-page__project-list">
-                  {featuredProjects.map((project) => (
-                    <div key={project.title} className="home-page__project-item">
-                      <div>
-                        <span className="home-page__project-category">{project.category}</span>
-                        <h3>{project.title}</h3>
-                      </div>
-                      <p>{project.summary}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="home-page__feature-card">
-                <div className="home-page__section-heading">
-                  <div>
-                    <p>Experience</p>
-                    <h2>Applied learning highlights</h2>
+                    <h3>{project.title}</h3>
                   </div>
-                  <span className="home-page__section-icon">
-                    <BriefcaseBusiness size={18} />
-                  </span>
-                </div>
-
-                <div className="home-page__experience-list">
-                  {experiences.map((item) => (
-                    <div key={item.title} className="home-page__experience-item">
-                      <h3>{item.title}</h3>
-                      <ul>
-                        {item.details.map((detail) => (
-                          <li key={detail}>{detail}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="home-page__feature-card home-page__feature-card--credentials">
-                <div className="home-page__section-heading">
-                  <div>
-                    <p>Learning Highlights</p>
-                    <h2>Certifications and workshops</h2>
+                  <p className="editorial-home__project-summary">{project.summary}</p>
+                  <div className="editorial-home__project-action">
+                    {project.caseStudyAvailable ? (
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="editorial-home__inline-link"
+                      >
+                        Project details
+                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/projects#${project.anchorId}`}
+                        className="editorial-home__inline-link"
+                      >
+                        Details
+                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
-                  <Link href="/skills" className="home-page__section-link">
-                    <span>
-                      See skills
-                      <ArrowRight size={16} />
-                    </span>
-                  </Link>
-                </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-                <div className="home-page__credential-stack">
-                  {featuredCredentials.map((item) => (
-                    <div key={`${item.title}-${item.description}`} className="home-page__credential-chip">
-                      <strong>{item.title}</strong>
-                      <span>{item.description}</span>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            </motion.section>
+          <hr className="editorial-home__rule" />
 
-            <motion.div
-              className="home-page__bottom-cta"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.42, duration: 0.55 }}
-            >
-              <p className="home-page__bottom-copy">Have a project, idea, or collaboration in mind?</p>
-              <Button href="/contact" variant="primary" size="lg" ariaLabel="Get in touch">
-                Get in touch
+          {/* Section 04: Quiet Closing CTA */}
+          <section className="editorial-home__closing" aria-labelledby="closing-heading">
+            <div className="editorial-home__closing-copy">
+              <p className="editorial-home__section-index">04 / Contact</p>
+              <h2 id="closing-heading" className="editorial-home__closing-title">
+                Open to technical conversations, student collaborations, and learning opportunities.
+              </h2>
+            </div>
+            <div className="editorial-home__closing-actions">
+              <Button href="/contact" variant="primary" size="md" ariaLabel="Send a message">
+                <span className="editorial-home__btn-label">
+                  Contact Me
+                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </span>
               </Button>
-            </motion.div>
-          </div>
-        </motion.section>
+            </div>
+          </section>
+        </div>
       </MainLayout>
     </>
   );

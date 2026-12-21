@@ -1,0 +1,20 @@
+{
+  "leadership": [
+    {
+      "organization": "IEEE SSIT Student Chapter",
+      "role": "Secretary",
+      "period": "February 2026 – Present",
+      "status": "Current",
+      "summary": "Serving as Secretary for the student chapter of the IEEE Society on Social Implications of Technology at Geethanjali College of Engineering and Technology.",
+      "note": "Student chapter leadership role (non-employment)."
+    },
+    {
+      "organization": "OSS Club GCET",
+      "role": "Member",
+      "period": "Ended March 2026",
+      "status": "Past",
+      "summary": "Participated as a club member in the open-source student community at Geethanjali College of Engineering and Technology.",
+      "note": "Club membership is distinct from individual repository contributions documented in the Projects archive."
+    }
+  ]
+}

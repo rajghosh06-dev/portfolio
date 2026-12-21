@@ -1,0 +1,614 @@
+{
+  "caseStudies": [
+    {
+      "slug": "axora-desktop",
+      "subtitle": "Dual-architecture local-first workstation suite across native WinUI 3 (.NET 9 / C# 13) and Tauri v2 (React / Rust).",
+      "diagramId": "axora-architecture",
+      "diagramCaption": "Two distinct, parallel desktop implementations documented in docs/ARCHITECTURE.md—kept intentionally separate rather than merged into a single runtime.",
+      "workflowSection": {
+        "heading": "AI-Assisted Development Workflow",
+        "intro": "AXORA Desktop is actively developed through an iterative AI-assisted, vibe-coding workflow. AI coding agents support implementation across both the WinUI 3 (.NET 9 / C# 13) and Tauri v2 (React / Rust) tracks; I do not claim that every line was manually authored.",
+        "responsibilities": [
+          "Product direction, scope definition, and feature requirements.",
+          "Architectural and technical decisions across the two separate runtime tracks.",
+          "Task decomposition and sequencing across implementation checkpoints.",
+          "Directing and orchestrating AI coding agents using documented rules, skills, and contracts.",
+          "Reviewing generated implementations against architectural boundaries and expected behavior.",
+          "Debugging, defect reproduction, and root-cause investigation when builds or flows fail.",
+          "Test planning, QA gate definition, and iterative refinement based on verification output."
+        ],
+        "note": "AI-assisted development describes how AXORA is being built—not AI-powered product hype. No AI vs. human code-percentage split is fabricated, and local-only uncommitted workspace changes are excluded from this public overview."
+      },
+      "problemContext": [
+        "Academic and document-heavy workflows often split across separate cloud services for OCR, PDF compilation, flashcards, image processing, and private file storage.",
+        "AXORA Desktop explores bringing those capabilities into a privacy-first, local-first workstation suite where documents remain on-device, processing runs offline where supported, and diagnostic telemetry avoids leaking document contents."
+      ],
+      "objectives": [
+        "Keep document processing, OCR, and encrypted storage local to the user's workstation.",
+        "Evaluate two contrasting desktop architectures side by side: native Windows (.NET 9 / WinUI 3) and cross-platform web-native (Tauri v2 / Rust).",
+        "Enforce explicit service contracts, failure isolation, and structured QA gates across development checkpoints."
+      ],
+      "approachSections": [
+        {
+          "heading": "Two distinct desktop implementations",
+          "body": "Rather than forcing one shared runtime, the workspace maintains two parallel applications with separate stacks and design systems. Axora-Desktop-WinUI targets native Windows 11 with .NET 9, Windows App SDK 1.6, WinUI 3 XAML, and C# 13. Axora-Desktop-MaterialUI targets cross-platform packaging using React 18, TypeScript, Tailwind MD3 tokens, and a Tauri v2 Rust backend."
+        },
+        {
+          "heading": "Documented subsystem separation",
+          "body": "UI views bind to view models (CommunityToolkit.Mvvm with Microsoft.Extensions DI on WinUI) or Zustand stores (MaterialUI), delegating I/O, cryptography, OCR, and document pipelines to dedicated domain services behind typed contracts."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "Text Normalization & Orchestration",
+          "detail": "ScholarExtractionOrchestrator enforces a single normalization lifecycle (extractor → normalizer → page builder → document). Unhandled normalization exceptions isolate to the affected page, falling back to RawText with diagnostic code ERR_NORMALIZATION_FAILED without aborting multi-page documents."
+        },
+        {
+          "name": "Encrypted Vault",
+          "detail": "Uses Argon2id key derivation and AES-256-GCM AEAD encryption for .axora containers on Rust (src-tauri/src/vault.rs) and StreamingVaultService.cs with TPM 2.0 sealing on WinUI."
+        },
+        {
+          "name": "Offline OCR & Search",
+          "detail": "Wraps native Windows.Media.Ocr (WinRtOcrService.cs / academic.rs) alongside ONNX vector embedding services (DirectMlEmbeddingService.cs on WinUI; rag.rs on MaterialUI)."
+        },
+        {
+          "name": "Spaced Repetition, Scanning & P2P Sync",
+          "detail": "Includes SM-2 flashcard engines (FlashcardsViewModel.cs / anki.rs), WIA 2.0 COM interop scanning services, SkiaSharp / multi-threaded batch image processing, and local P2P sync services (System.Net.Sockets / Axum + mDNS)."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Single-page extraction failures breaking full documents",
+          "resolution": "Isolated normalization errors per page inside ScholarExtractionOrchestrator while propagating CancellationToken cancellations transparently without swallowing them."
+        },
+        {
+          "challenge": "Non-sensitive observability",
+          "resolution": "Added PageNormalizationTelemetry and DocumentNormalizationTelemetry contracts recording timing, character deltas, OCR flags, and diagnostic codes with zero raw document excerpts."
+        },
+        {
+          "challenge": "Build and XAML resource reliability",
+          "resolution": "Documented fixes in KNOWN_ISSUES.md include multi-drive MSBuild detection (W-01), declaring missing ThemeResource/Style entries in App.xaml (W-02, W-03), and mounting ToastNotification inside the MaterialUI layout (M-02)."
+        }
+      ],
+      "verification": [
+        {
+          "label": "WinUI unit/integration checkpoint",
+          "status": "Documented (walkthrough.md)",
+          "detail": "1,203 / 1,203 assertions reported passing at checkpoint d0e64ce during the Scholar normalization integration phase."
+        },
+        {
+          "label": "Rust & automated UI checks",
+          "status": "Documented (KNOWN_ISSUES.md)",
+          "detail": "KNOWN_ISSUES.md records cargo test (15/15) and native UIAutomation / WebView2 CDP automation (100/100) passing in the local verification setup."
+        },
+        {
+          "label": "Physical peripherals & screen reader",
+          "status": "Pending human verification",
+          "detail": "Real WIA scanner acquisition, Android 16 Wi-Fi Direct socket discovery, and formal screen-reader auditory readout (Tier C) remain open backlog items."
+        }
+      ],
+      "limitations": [
+        "Active development project—not a completed production release.",
+        "No public binary release or published open-source license file exists in the repository at the time of audit.",
+        "Physical hardware scanner checks, Android 16 Wi-Fi Direct testing, and formal screen-reader readout remain pending human verification.",
+        "GitHub repository description currently highlights only Tauri v2 / Rust / Material Design even though WinUI 3 / C# 13 is the larger codebase."
+      ],
+      "evidenceLinks": [
+        { "label": "System Architecture", "url": "https://github.com/rajghosh06-dev/AXORA-DESKTOP/blob/main/docs/ARCHITECTURE.md" },
+        { "label": "Known Issues Log", "url": "https://github.com/rajghosh06-dev/AXORA-DESKTOP/blob/main/docs/KNOWN_ISSUES.md" },
+        { "label": "Normalization Walkthrough", "url": "https://github.com/rajghosh06-dev/AXORA-DESKTOP/blob/main/walkthrough.md" }
+      ],
+      "relatedSlugs": ["aeroload-ai"]
+    },
+    {
+      "slug": "aeroload-ai",
+      "subtitle": "Deterministic Constraint Satisfaction engine and interactive console for aircraft cargo weight-and-balance simulation.",
+      "diagramId": "aeroload-pipeline",
+      "diagramCaption": "End-to-end deterministic reasoning pipeline documented in docs/architecture.md—separating hard safety constraints from soft balance optimization.",
+      "problemContext": [
+        "Aircraft cargo loading requires placing discrete cargo items into weight-limited bays while keeping longitudinal center of gravity (CG) inside forward/aft bounds, limiting port/starboard lateral imbalance, and separating incompatible hazardous materials.",
+        "AeroLoad-AI models this educational assignment problem explicitly using classical AI techniques—avoiding machine learning or black-box heuristics so every bay decision remains deterministic and explainable."
+      ],
+      "objectives": [
+        "Formulate cargo loading formally as a Constraint Satisfaction Problem (X, D, C) aligned with foundational classical AI coursework.",
+        "Prune invalid assignments early via AC-3 arc consistency before backtracking search.",
+        "Improve balance quality using local search without violating hard safety rules, and surface clear PASS/FAIL explanations."
+      ],
+      "approachSections": [
+        {
+          "heading": "Why CSP instead of A* search",
+          "body": "As documented in the project README, A* targets pathfinding with path-cost objectives. Cargo loading is naturally an assignment problem with discrete variables (cargo items), domains (cargo bays), and mutual constraints—making CSP propagation and backtracking a direct fit."
+        },
+        {
+          "heading": "Hard constraints vs. soft optimization",
+          "body": "Backtracking finds a feasible loading plan satisfying every hard safety rule (capacity, CG limits, lateral balance, hazard separation). Best-improvement hill climbing then optimizes a soft quality objective—centering CG and reducing lateral imbalance—via valid MOVE and SWAP operations."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "CSP & Arc Consistency (engine/csp.py, engine/ac3.py)",
+          "detail": "Defines AeroLoadCSP with unary bay weight-limit filtering and binary compatibility checks, then runs AC-3 arc consistency preprocessing to prune unsupported bay options before search begins."
+        },
+        {
+          "name": "Heuristics & Backtracking (engine/heuristics.py, engine/backtracking.py)",
+          "detail": "Pairs Minimum Remaining Values (MRV, fail-first variable ordering) with Least Constraining Value (LCV, fail-last value ordering) during recursive backtracking search."
+        },
+        {
+          "name": "Physics & Hazard Rules (engine/cg.py, engine/constraints.py, engine/knowledge_base.py)",
+          "detail": "Computes longitudinal moment, CG position, and lateral roll imbalance while querying symmetric hazard incompatibility pairs stored as frozensets in O(1) time."
+        },
+        {
+          "name": "Local Search, Explainability & UI (engine/local_search.py, engine/explainability.py, ui/)",
+          "detail": "Refines valid plans with MOVE/SWAP hill climbing, generates human-readable PASS/FAIL justifications, and presents manual/automated workflows via Streamlit and Plotly CG envelope charts."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Detecting dead-end cargo assignments early",
+          "resolution": "Combined unary capacity filtering and AC-3 arc consistency preprocessing before backtracking with MRV variable selection."
+        },
+        {
+          "challenge": "Keeping explanations transparent during manual planning",
+          "resolution": "Decoupled engine/explainability.py and engine/constraints.py from the Streamlit layer so manual edits immediately surface specific CG, imbalance, or hazmat violations."
+        },
+        {
+          "challenge": "Staying grounded in educational scope",
+          "resolution": "Documented explicit simplifications (discrete 8-bay ALT-8 airframe, static CG without fuel-burn shift, 4 primary hazard pairs) alongside a clear non-operational disclaimer."
+        }
+      ],
+      "verification": [
+        {
+          "label": "Live Streamlit deployment",
+          "status": "Verified HTTP 200",
+          "detail": "https://aeroload-ai.streamlit.app/ returned HTTP 200 during Milestone 2.3 and Milestone 2.4 availability checks."
+        },
+        {
+          "label": "Automated test suite",
+          "status": "Local-only (not in public repo)",
+          "detail": "README references Pytest 9.1+ and docs/testing.md, while commit ab34a37 notes that the automated test suite is kept local-only rather than tracked in the public repository."
+        },
+        {
+          "label": "Real-world certification",
+          "status": "Out of scope",
+          "detail": "Educational simulation only; not certified or intended for actual flight dispatch or regulatory dangerous-goods compliance."
+        }
+      ],
+      "limitations": [
+        "Educational simulation using a simplified 8-bay training airframe ('ALT-8') and 4 primary hazard incompatibility pairs.",
+        "Models static cargo loading only—does not simulate in-flight fuel burn CG shifts or 3D volumetric bin packing.",
+        "Automated test suite is kept local-only per repository commit history (ab34a37), so CI test badges are not publicly viewable.",
+        "Repository README uses 'Raj Ghosh' / generic institution wording while Git history records Rishit Ghosh (rajghosh06-dev) for all 19 commits; this portfolio consistently uses Rishit Ghosh without modifying the external repository."
+      ],
+      "evidenceLinks": [
+        { "label": "Architecture & Module Map", "url": "https://github.com/rajghosh06-dev/aeroload-ai/blob/main/docs/architecture.md" },
+        { "label": "Testing Documentation", "url": "https://github.com/rajghosh06-dev/aeroload-ai/blob/main/docs/testing.md" },
+        { "label": "Limitations Notes", "url": "https://github.com/rajghosh06-dev/aeroload-ai/blob/main/docs/limitations.md" }
+      ],
+      "relatedSlugs": ["axora-desktop"]
+    },
+    {
+      "slug": "nexus-ai-workspace",
+      "subtitle": "An AI-assisted academic workspace combining multi-service APIs, local document retrieval, LLM routing, and structured study workflows.",
+      "diagramId": "nexus-architecture",
+      "diagramCaption": "Verified local architecture across v1.0–v3.0: two FastAPI services (nexus-ai :8000, nexus-academic-agent :8001) and one Flask telemetry service (nexus-gamer :5000). Note that nexus-gamer relays metrics to nexus-ai rather than calling LLM providers directly, and v3.0.0 introduced multimodal_processor.py after the internship ended.",
+      "internshipBacklink": {
+        "label": "Cantilever Labs — Proternship 2026 record",
+        "url": "/achievements#cantilever-proternship-2026"
+      },
+      "evolutionSection": {
+        "heading": "Architecture Evolution — From Chainlit to a Custom Frontend",
+        "intro": "Nexus AI Workspace is a fresh implementation following an earlier, now-archived predecessor repository built with Chainlit. Both represent one evolving project rather than two unrelated portfolio entries.",
+        "predecessorLabel": "Archived predecessor: rajghosh06-dev/nexus-ai (Chainlit v2.11)",
+        "predecessorUrl": "https://github.com/rajghosh06-dev/nexus-ai",
+        "points": [
+          "The earlier nexus-ai repository (archived; commits Jun 24–27, 2026) used Chainlit v2.11 as its chat interface framework.",
+          "Framework customization became a growing limitation, and a flaw in that earlier implementation motivated starting fresh rather than patching around it.",
+          "The newer Nexus AI Workspace was built fresh using custom HTML, CSS, JavaScript, and FastAPI/Flask service boundaries to give direct control over the frontend and layout—not merely a cosmetic Chainlit theme replacement.",
+          "No feature-parity guarantee or migration benchmark is claimed between the archived predecessor and the fresh workspace."
+        ],
+        "note": "The predecessor repository remains publicly accessible as archived historical context and is intentionally not listed as a separate project card."
+      },
+      "versionTimeline": [
+        {
+          "release": "v1.0.0",
+          "phase": "Internship Deliverable (Phase A)",
+          "date": "July 12, 2026",
+          "scope": "Cantilever Labs Proternship 2026 (June–August 2026)",
+          "items": [
+            "Initial full release across all three local services: nexus-ai (FastAPI :8000), nexus-academic-agent (FastAPI :8001), and nexus-gamer (Flask :5000).",
+            "SSE streaming chat with multi-provider routing via Groq (llama-3.3-70b-versatile, llama-3.1-8b-instant, openai/gpt-oss-120b), Google Gemini (gemini-2.0-flash, gemini-2.0-flash-lite), and Pollinations AI (pollinations-turbo).",
+            "Initial API key pool rotation (api_key_manager.py), local SQLite thread history + JSON profile memory (memory_manager.py), FAISS vector store with all-MiniLM-L6-v2 embeddings (rag_scholar.py), PyMuPDF /api/scholar/render-pdf endpoint, Pillow image normalization, dual-agent difflib review loop, and citation scraping endpoint.",
+            "Orchestrated via start.bat and PyInstaller-built NexusLauncher-x64.exe."
+          ]
+        },
+        {
+          "release": "v1.1.0",
+          "phase": "Internship Maintenance (Phase A)",
+          "date": "August 11, 2026",
+          "scope": "Cantilever Labs Proternship 2026 (June–August 2026)",
+          "items": [
+            "8-file Groq model deprecation migration replacing retiring llama-3.3-70b-versatile and llama-3.1-8b-instant entries in models_config.json.",
+            "Updated routing chains to openai/gpt-oss-120b, openai/gpt-oss-20b, and qwen/qwen3.6-27b across nexus-ai and nexus-academic-agent."
+          ]
+        },
+        {
+          "release": "v3.0.0",
+          "phase": "Post-Internship Evolution (Phase B)",
+          "date": "October 26, 2026",
+          "scope": "Personal post-internship development (NOT an internship deliverable)",
+          "items": [
+            "Added nexus-ai/backend/multimodal_processor.py (+393 lines) for DOCX, PPTX, XLSX/XLS, CSV, TXT/MD/LOG structured text extraction plus MIME/modality routing for images, audio, video, and PDFs.",
+            "Expanded nexus-ai/backend/main.py (+1,413/-450) and frontend/app.js (+825/-162) with thread lifecycle endpoints (rename, pin), /api/shutdown orchestration, /api/scholar/render-artifact, and Web Speech API dictation.",
+            "Updated models_config.json to qwen/qwen3.8-27b, gemini-3.8-flash, and gemini-3.5-flash-lite, expanded api_key_manager.py and health_check.py, and added get_groq_keys() rotation inside nexus-academic-agent/backend/agent_loop.py."
+          ]
+        }
+      ],
+      "problemContext": [
+        "Student and academic workflows frequently split across disconnected tools: general chat interfaces without grounded document search, separate PDF viewers, manual citation formatting, and fragile single-key free-tier LLM setups.",
+        "Nexus AI Workspace was built during the Cantilever Labs Proternship (June–August 2026) to explore a local-first, multi-service architecture integrating grounded document querying, deterministic checks, and resilient multi-provider LLM routing—then expanded independently in October 2026."
+      ],
+      "objectives": [
+        "Separate core chat/RAG orchestration, academic review workflows, and network telemetry into independent local services with clear HTTP boundaries.",
+        "Keep user data, thread histories, uploads, and FAISS indexes local to the machine rather than depending on hosted cloud databases.",
+        "Handle free-tier rate limits and retiring LLM model IDs gracefully through configuration-driven fallback chains and numbered environment-key pools."
+      ],
+      "approachSections": [
+        {
+          "heading": "Three separate services — two FastAPI, one Flask",
+          "body": "Source inspection confirms distinct stacks per service: nexus-ai (FastAPI + Uvicorn on port 8000) manages auth, SQLite memory, SSE streaming, RAG, and LLM routing; nexus-academic-agent (FastAPI on port 8001) runs the dual-agent text review loop and URL citation endpoint with no shared database; nexus-gamer (Flask on port 5000, not FastAPI) streams speedtest telemetry, renders Matplotlib PNG charts, and POSTs metrics to nexus-ai /api/analytics/evaluate."
+        },
+        {
+          "heading": "Deterministic logic vs. LLM-powered functionality",
+          "body": "Groq, Gemini, and Pollinations APIs provide generative AI functionality inside the running application—distinct from AI coding assistants used during development. Critical workflow controls stay deterministic: SQLite persistence, FAISS L2 retrieval, difflib similarity scoring in agent_loop.py, PyMuPDF PDF rendering, and MIME/extension modality checks in multimodal_processor.py."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "Document Processing & Multimodal Ingestion",
+          "detail": "v1.0.0 handled PDF ingestion via PyPDFDirectoryLoader/PyMuPDF and image normalization via Pillow. Post-internship v3.0.0 added multimodal_processor.py to extract structured text from DOCX (paragraphs and tables), PPTX (slide titles/text), XLSX/XLS, CSV, and plain text/Markdown/log files, with modality compatibility checks per provider."
+        },
+        {
+          "name": "Scholar Mode RAG & Two-Tier Memory",
+          "detail": "rag_scholar.py chunks documents with RecursiveCharacterTextSplitter, embeds them locally with HuggingFace all-MiniLM-L6-v2, and indexes vectors in FAISS. memory_manager.py pairs short-term SQLite thread storage with long-term JSON user profile state inside nexus-ai."
+        },
+        {
+          "name": "Provider Fallback & Key-Pool Rotation",
+          "detail": "models_config.json defines primary, fallback_id, and emergency_failover_id chains across Groq, Gemini, and Pollinations AI. api_key_manager.py discovers numbered environment keys (e.g., GEMINI_API_KEY, GEMINI_API_KEY1...) and masks keys in the admin dashboard."
+        },
+        {
+          "name": "Academic Agent & Citation Utility",
+          "detail": "nexus-academic-agent exposes /api/academic/stream-logs (SSE loop pairing AsyncGroq generation with deterministic difflib inspection) and /api/academic/generate-citation (httpx + BeautifulSoup scraping for formatted citations). v3.0.0 added multi-key Groq discovery (get_groq_keys()) and expanded its frontend UI."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Free-tier LLM rate limits and retiring model IDs",
+          "resolution": "Externalized model IDs and three-tier fallback chains into models_config.json—allowing v1.1.0 to migrate retiring Groq Llama models to openai/gpt-oss-120b, openai/gpt-oss-20b, and qwen/qwen3.6-27b with minimal code changes."
+        },
+        {
+          "challenge": "Separating internship deliverables from later iteration",
+          "resolution": "Audited Git tags v1.0.0, v1.1.0, and v3.0.0 independently so October 2026 multimodal ingestion, thread lifecycle APIs, and Gemini 3.x updates are documented explicitly as post-internship work."
+        },
+        {
+          "challenge": "Multi-service startup on a local Windows workstation",
+          "resolution": "Packaged start.bat alongside a PyInstaller-compiled NexusLauncher-x64.exe launcher to start the isolated services inside a single Conda environment."
+        }
+      ],
+      "verification": [
+        {
+          "label": "Release tags & source diffs",
+          "status": "Verified via GitHub API",
+          "detail": "Inspected repository trees and diffs across v1.0.0 (871eabb, Jul 12 2026), v1.1.0 (7132d2a, Aug 11 2026), and v3.0.0 (17b05e6, Oct 26 2026)."
+        },
+        {
+          "label": "Automated CI / test suite",
+          "status": "Not present in repository",
+          "detail": "No GitHub Actions CI pipeline or automated pytest suite is tracked in the public repository."
+        },
+        {
+          "label": "Hosted live demo",
+          "status": "Local-only architecture",
+          "detail": "Designed to run locally on localhost ports 8000, 8001, and 5000 with user-supplied API keys; no public hosted deployment exists."
+        }
+      ],
+      "limitations": [
+        "Local development configuration only: nexus-gamer runs Flask with debug=True on 0.0.0.0:5000, and nexus-academic-agent uses permissive CORS (allow_origins=['*'])—not hardened for public internet exposure.",
+        "No automated CI test suite or formal quantitative retrieval/latency benchmark is published in the repository.",
+        "A compiled Windows binary (NexusLauncher-x64.exe) is committed directly to the repository root; v3.0.0 exists as a Git tag without a separate GitHub Release page.",
+        "AI-powered features require user-provided Groq/Gemini API keys and depend on third-party model availability; older model IDs referenced in v1.0–v1.1 may change upstream over time."
+      ],
+      "evidenceLinks": [
+        { "label": "v1.0.0 Release (Jul 2026 — Internship)", "url": "https://github.com/rajghosh06-dev/nexus-ai-workspace/releases/tag/v1.0.0" },
+        { "label": "v1.1.0 Release (Aug 2026 — Internship)", "url": "https://github.com/rajghosh06-dev/nexus-ai-workspace/releases/tag/v1.1.0" },
+        { "label": "v3.0.0 Tag (Oct 2026 — Post-Internship)", "url": "https://github.com/rajghosh06-dev/nexus-ai-workspace/commit/17b05e6" },
+        { "label": "Source README", "url": "https://github.com/rajghosh06-dev/nexus-ai-workspace/blob/main/README.md" }
+      ],
+      "relatedSlugs": ["axora-desktop", "aeroload-ai"]
+    },
+    {
+      "slug": "urban-air-quality-analysis",
+      "subtitle": "A statistical machine-learning study of urban air quality, pollutant behaviour, and honest baseline evaluation across 21 monitoring stations in R.",
+      "diagramId": "urban-aqi-pipeline",
+      "diagramCaption": "End-to-end R analytical pipeline verified from repository scripts and docs/reports/: OpenAQ/Open-Meteo ingestion feeds daily QC and the VERIFIED_SUBSET_PM25_PM10_O3 AQI policy before branching into decoupled drift inference, supervised forecasting/classification, and unsupervised regime discovery.",
+      "internshipBacklink": {
+        "label": "See separate 2025 Pollution Drift Predictor",
+        "url": "/projects#pollution-drift-predictor"
+      },
+      "resultsTable": {
+        "caption": "Locked TEST Split (2026-05-01 to 2026-08-31) — Adverse AQI Classification (AQI_{t+1} > 100)",
+        "columns": ["Scope", "Model", "Pos. n / Total", "PR-AUC", "ROC-AUC", "Native F1", "Sensitivity", "Specificity"],
+        "rows": [
+          ["Hyderabad", "RBF SVM", "11 / 477", "0.1179", "0.8498", "NA*", "0.0000", "0.9893"],
+          ["Hyderabad", "Logistic Model B", "11 / 477", "0.1666", "0.9185", "0.2500", "0.1818", "0.9936"],
+          ["Hyderabad", "Persistence", "11 / 477", "0.1572", "0.5845", "0.2105", "0.1818", "0.9871"],
+          ["India Panel", "RBF SVM", "294 / 1,389", "0.8335", "0.9345", "0.7218", "0.6531", "0.9580"],
+          ["India Panel", "Logistic Model B", "294 / 1,389", "0.8255", "0.9317", "0.5794", "0.4218", "0.9909"],
+          ["India Panel", "Persistence", "294 / 1,389", "0.6555", "0.8270", "0.7267", "0.7279", "0.9260"]
+        ],
+        "footnote": "Source: docs/reports/phase5b_svm_summary.md (canonical CSV table). *In Hyderabad TEST (2.3% adverse prevalence), the unweighted RBF SVM produced 0 true positives and 5 false positives, yielding F1 = NA under the project metric convention. Metrics from separate scopes or splits must not be pooled."
+      },
+      "problemContext": [
+        "Real-world urban air-quality series combine seasonal non-stationarity, missing sensor intervals, inconsistent gas measurement units across APIs, and strong day-to-day autocorrelation.",
+        "This collaborative Statistics for Machine Learning PBL project studies multi-station pollution dynamics in R—separating observed concentrations, verified composite AQI targets, temporal drift statistics, and out-of-sample model evaluation against simple baselines. It is entirely separate from the 2025 Python Pollution Drift Predictor internship project."
+      ],
+      "objectives": [
+        "Construct a defensible daily composite AQI using only verified-unit pollutants (PM2.5, PM10, O3) rather than forcing unverified gas conversions.",
+        "Quantify temporal pollutant drift with autocorrelation-aware block resampling instead of assuming independent observations.",
+        "Evaluate supervised models (MLR, Logistic Regression, RBF SVM) and unsupervised regimes (PCA, K-Means) honestly under strict chronological splits."
+      ],
+      "approachSections": [
+        {
+          "heading": "Data sources, coverage, and verified AQI policy",
+          "body": "Air-quality observations come from OpenAQ and weather parameters from Open-Meteo across 7 Hyderabad stations and 15 India representative stations (21 unique physical stations; Zoo Park PROJ_007 intentionally appears in both panels) over March 1, 2025 – September 21, 2026. Hourly readings aggregate to daily means (PM2.5, PM10) or 8-hour maxima (O3) with a minimum 70% valid-day threshold. Under VERIFIED_SUBSET_PM25_PM10_O3, CO, NO2, and SO2 are excluded from composite AQI because historical ppm/ppb source units could not be authoritatively converted to CPCB µg/m³ or mg/m³ units."
+        },
+        {
+          "heading": "Chronological splits & baseline discipline",
+          "body": "To prevent leakage under temporal drift, splits are strictly chronological by target date (t+1): TRAIN (2025-03-02 to 2025-12-31), VALIDATION (2026-01-01 to 2026-04-30), locked TEST (2026-05-01 to 2026-08-31), and September holdout (2026-09-01 to 2026-09-21). Observed concentrations, calculated CPCB-aligned AQI sub-indices, standardized drift scores (Dz), and model predictions are treated as distinct analytical objects."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "Temporal Pollutant Drift (Phase 3)",
+          "detail": "Computes standardized mean-shift scores Dz = (mean_recent - mean_baseline) / s_baseline comparing rolling 30-day windows against non-overlapping 90-day baselines (>=70% completeness required for both). Applies Moving-Block Bootstrap (MBB) resampling to respect serial autocorrelation."
+        },
+        {
+          "name": "Multiple Linear Regression — Next-Day AQI (Phase 4B)",
+          "detail": "Targets continuous next-day AQI. Persistence-aware Model B was selected over environmental-only Model A on validation MAE—yet simple Persistence (predicting tomorrow's AQI as today's AQI) retained a lower primary MAE on frozen TEST and holdout comparisons, highlighting strong day-to-day continuity."
+        },
+        {
+          "name": "Logistic Regression — Adverse Classification (Phase 4C)",
+          "detail": "Binary classification for AQI_{t+1} > 100 using validation-locked probability thresholds maximizing Balanced Accuracy (p* ≈ 0.3113 Hyderabad, p* ≈ 0.7134 India—not default 0.50). Evaluated with tie-safe PR-AUC (calc_pr_auc_tie_safe()) and Brier score."
+        },
+        {
+          "name": "PCA & K-Means Regimes (Phase 5A)",
+          "detail": "Operates strictly on 6 standardized physical/meteorological features (PM2.5, PM10, O3, temperature, humidity, wind speed)—excluding composite AQI and unresolved gases to avoid collinearity. Retains 4 PCs (>=80% variance: 90.21% Hyderabad, 88.65% India) and selects k = 3 regimes via silhouette rules (0.3022 Hyderabad, 0.3152 India; ARI = 1.000 across 10 multi-start seeds, indicating initialization stability across runs rather than predictive accuracy). Phase 5 outputs are excluded from supervised models."
+        },
+        {
+          "name": "RBF SVM Classification (Phase 5B)",
+          "detail": "Uses the exact chronological cohorts and day-t predictors as Logistic Model B (p = 25 Hyderabad, p = 33 India; unscaled 0/1 indicators, scale = FALSE, no class weighting/resampling). Grid-searches 20 (C, gamma) pairs on validation PR-AUC. On India TEST it edged Logistic Model B on PR-AUC (0.8335 vs. 0.8255); on Hyderabad TEST (11 positives) it trailed both Logistic Model B and Persistence."
+        },
+        {
+          "name": "Automated Live-Data Refresh (GitHub Actions)",
+          "detail": "Two scheduled workflows (live-data-daily.yml at 02:17 UTC and live-data-monthly.yml at 02:47 UTC on day 1) run scripts/44_live_data_ingestion.R and deterministic frozen-model scoring. These account for 34 github-actions[bot] commits (Sep 29 – Dec 1, 2026), kept distinct from the 59 human-authored engineering commits (Sep 25 – Oct 6, 2026)."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Simple persistence beating MLR on continuous AQI",
+          "resolution": "Reported the weaker MLR result transparently instead of hiding it behind training metrics, and reframed the supervised comparison around adverse-transition classification (AQI > 100) where probability ranking provides actionable separation."
+        },
+        {
+          "challenge": "Unverified gas units corrupting composite AQI",
+          "resolution": "Enforced VERIFIED_SUBSET_PM25_PM10_O3, retaining CO, NO2, and SO2 only as unadjusted source-scale features rather than applying speculative conversion constants."
+        },
+        {
+          "challenge": "Single-class holdout and prevalence shift",
+          "resolution": "Hyderabad September 2026 holdout contained 0 adverse days (n = 111), forcing two-class discrimination metrics cleanly to NA rather than producing misleading accuracy figures."
+        }
+      ],
+      "verification": [
+        {
+          "label": "Human vs. automated commit audit",
+          "status": "Verified via GitHub API",
+          "detail": "59 human commits recorded under rajghosh06-dev (2026-09-25 to 2026-10-06) and 34 automated github-actions[bot] refresh commits (2026-09-29 to 2026-12-01). Bot refreshes are automation, not ongoing manual development."
+        },
+        {
+          "label": "Frozen phase reports & live site",
+          "status": "Verified HTTP 200",
+          "detail": "https://code-crew-nexus.github.io/UrbanAirQualityIndex-PollutantDriftAnalysis/ returned HTTP 200. Canonical phase summaries live under docs/reports/ (Phase 2 through Phase 5B)."
+        },
+        {
+          "label": "Regulatory / advisory status",
+          "status": "Out of scope",
+          "detail": "Educational statistical study only—not an official environmental-health advisory or CPCB-certified monitoring system."
+        }
+      ],
+      "limitations": [
+        "Composite AQI uses only PM2.5, PM10, and O3 (verified-subset policy) because CO, NO2, and SO2 historical source units could not be authoritatively reconciled.",
+        "Persistence achieved lower primary MAE than the selected MLR family on frozen TEST/holdout evaluations; unweighted RBF SVM failed to detect any positive adverse events on Hyderabad TEST (11 / 477 positives, F1 = NA).",
+        "Hyderabad September 2026 holdout contained zero adverse events (n = 111), limiting prospective classification evaluation during the monsoon regime.",
+        "Representative monitoring stations reflect selected sensors rather than citywide or nationwide air-quality aggregates; missingness and sensor gaps vary across sites.",
+        "Full collaborative team roster outside Git commit history is not listed publicly here; commit history alone does not represent every collaborator's contribution."
+      ],
+      "evidenceLinks": [
+        { "label": "Live Project Site", "url": "https://code-crew-nexus.github.io/UrbanAirQualityIndex-PollutantDriftAnalysis/" },
+        { "label": "Phase 2: Data & AQI Summary", "url": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis/blob/main/docs/reports/phase2_data_aqi_summary.md" },
+        { "label": "Phase 4: Supervised Summary", "url": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis/blob/main/docs/reports/phase4_supervised_learning_summary.md" },
+        { "label": "Phase 5A: PCA & K-Means Summary", "url": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis/blob/main/docs/reports/phase5_pca_kmeans_summary.md" },
+        { "label": "Phase 5B: RBF SVM Summary", "url": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis/blob/main/docs/reports/phase5b_svm_summary.md" }
+      ],
+      "relatedSlugs": ["aeroload-ai", "nexus-ai-workspace"]
+    },
+    {
+      "slug": "aetherdesk-mobile",
+      "subtitle": "A hybrid Android productivity application combining a Kotlin/Jetpack Compose shell, WebView workspace, ML Kit scanning, and local PDF tooling. Status: Paused — Planned continuation.",
+      "problemContext": [
+        "Mobile document workflows frequently require switching between separate scanner, PDF reader, note-taking, and file-sharing apps.",
+        "AetherDesk Mobile explores unifying those tasks inside a single hybrid Android application built with Kotlin, Jetpack Compose, and an embedded HTML/CSS/JavaScript workspace bridged to native Android APIs. Development started in June 2026 and is currently paused with planned continuation."
+      ],
+      "objectives": [
+        "Combine a flexible WebView UI with native Android device services through a typed JavaScript bridge.",
+        "Integrate document scanning, PDF generation/rendering, notifications, and safe FileProvider sharing on modern Android API levels.",
+        "Prepare device telemetry and explicit cellular-download checks prior to fetching optional on-device AI model files."
+      ],
+      "approachSections": [
+        {
+          "heading": "Hybrid native + WebView architecture",
+          "body": "AetherDesk Mobile is a hybrid application—not purely native Compose UI. MainActivity.kt and MainScreen.kt (Kotlin, Jetpack Compose, Material 3, Navigation 3) host an embedded workspace loaded from app/src/main/assets/www/ (index.html, app.js, style.css, bundled highlight.js, marked, and Sortable). Native device capabilities are exposed through @JavascriptInterface methods in AndroidBridge.kt."
+        },
+        {
+          "heading": "Verified SDK & offline/network boundaries",
+          "body": "Effective Gradle configuration (app/build.gradle.kts) declares compileSdk = 36, minSdk = 34 (Android 14), and targetSdk = 36 (Android 16)—overriding stale README text that mentions targeting Android 15+. While workspace assets are bundled locally, AndroidManifest.xml declares INTERNET, ACCESS_NETWORK_STATE, and usesCleartextTraffic=true, and AndroidBridge.kt includes explicit model-download permission prompts. Blanket '100% offline' wording is therefore avoided."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "Native JavaScript Bridge (AndroidBridge.kt)",
+          "detail": "Exposes launchNativeScanner(), checkWifiStatus(), checkMobileData(), requestDownloadPermission(), setStatusBarTheme(), and getDeviceTelemetry() (RAM, storage, CPU/GPU inspection) between the WebView frontend and Android platform services."
+        },
+        {
+          "name": "Document Scanning & PDF Utilities",
+          "detail": "Configures Google ML Kit Document Scanner (GmsDocumentScanning, SCANNER_MODE_FULL, JPEG/PDF results) alongside Android PdfDocument/PdfRenderer imports, FileProvider URI sharing, and NotificationCompat export notifications."
+        },
+        {
+          "name": "On-Device AI Dependencies & Model Management",
+          "detail": "Declares Google ML Kit Text Recognition (19.0.0) and MediaPipe tasks-genai (0.10.14; LlmInference imported). Local download/engine logic has been consolidated from deprecated model-manager.js into app.js. Having dependencies declared does not guarantee every planned AI workflow is finished."
+        },
+        {
+          "name": "Bundled Workspace Assets (assets/www/)",
+          "detail": "Ships local HTML/CSS/JS UI assets along with bundled highlight.min.js, marked.min.js, and sortable.min.js so the workspace UI loads without external CDN script dependencies."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Reconciling README claims with Gradle & Manifest reality",
+          "resolution": "Audited app/build.gradle.kts and AndroidManifest.xml directly, reporting exact SDK values (minSdk 34 / targetSdk 36) and network permissions rather than repeating stale badges."
+        },
+        {
+          "challenge": "License contradiction in source repository",
+          "resolution": "The repository contains an MIT LICENSE file while README.md displays an 'All Rights Reserved' badge and footer. License metadata is intentionally omitted on this portfolio page until clarified in the source repo."
+        },
+        {
+          "challenge": "Preventing silent large downloads on mobile data",
+          "resolution": "AndroidBridge.kt checks ConnectivityManager network state and shows a native AlertDialog before allowing model-file downloads over cellular connections."
+        }
+      ],
+      "verification": [
+        {
+          "label": "Gradle SDK & manifest inspection",
+          "status": "Verified via GitHub API",
+          "detail": "app/build.gradle.kts confirms compileSdk = 36, minSdk = 34 (Android 14), targetSdk = 36 (Android 16), versionName = '1.0' (18 commits, Jun 15–22, 2026)."
+        },
+        {
+          "label": "Unit & UI test files",
+          "status": "Present in repository",
+          "detail": "Includes MainScreenViewModelTest.kt (loading, saved-item, and error state tests) and MainScreenTest.kt; tests were not executed remotely during this static audit."
+        },
+        {
+          "label": "Development status",
+          "status": "Paused — Planned continuation",
+          "detail": "Paused personal project intended to resume later; no restart date or release timeline is promised."
+        }
+      ],
+      "limitations": [
+        "Paused — Planned continuation: not currently active, completed, or abandoned.",
+        "Repository license contradiction: LICENSE states MIT while README.md states All Rights Reserved (license omitted here).",
+        "Minimum supported SDK is API 34 (Android 14), excluding older Android devices; usesCleartextTraffic is enabled in AndroidManifest.xml.",
+        "CameraX 1.4.1, ML Kit Text Recognition, and MediaPipe GenAI dependencies are present, but not every README-listed capability was verified end-to-end on physical hardware during this static audit."
+      ],
+      "evidenceLinks": [
+        { "label": "app/build.gradle.kts", "url": "https://github.com/rajghosh06-dev/aetherDesk-mobile/blob/main/app/build.gradle.kts" },
+        { "label": "AndroidBridge.kt", "url": "https://github.com/rajghosh06-dev/aetherDesk-mobile/blob/main/app/src/main/java/com/rajghosh/aetherdesk/AndroidBridge.kt" },
+        { "label": "AndroidManifest.xml", "url": "https://github.com/rajghosh06-dev/aetherDesk-mobile/blob/main/app/src/main/AndroidManifest.xml" }
+      ],
+      "relatedSlugs": ["axora-desktop"]
+    },
+    {
+      "slug": "smart-visualization-agent",
+      "subtitle": "Agents League Hackathon 2026 (Creative Apps track) web app pairing FastAPI, Pandas, Plotly, and a local GPT4All model with rule-based fallback.",
+      "diagramId": "sva-flow",
+      "diagramCaption": "Verified runtime boundary from app/templates/index.html, app/routes.py, and core/parser.py: parsing and optional GPT4All inference execute locally, while Plotly.js (2.24.1) and Google Fonts load from external CDNs in the browser.",
+      "problemContext": [
+        "Exploring CSV and Excel spreadsheets often requires writing repetitive plotting scripts or uploading sensitive tabular files to hosted cloud tools.",
+        "Smart Visualization Agent was built for the Agents League Hackathon 2026 (Creative Apps track) to let users upload CSV/XLSX datasets, enter natural-language visualization prompts, and generate interactive Plotly charts through a local FastAPI server with an optional local quantized language model."
+      ],
+      "objectives": [
+        "Accept CSV and Excel uploads locally with schema inspection and sample datasets.",
+        "Combine an optional local quantized LLM (GPT4All) with a deterministic rule-based heuristic parser so visualization still works with zero model download.",
+        "Render interactive Plotly charts in a browser workspace with light/dark theme updates."
+      ],
+      "approachSections": [
+        {
+          "heading": "Hybrid parsing: local LLM + zero-RAM heuristic fallback",
+          "body": "core/parser.py loads orca-mini-3b-gguf2-q4_0.gguf in a background thread via GPT4All only when present or explicitly requested (force_download=True, requiring roughly 2.5 GB of free disk space). If the model is absent or fails to load, the app switches cleanly to parse_prompt_heuristics()—a deterministic keyword/data-type parser."
+        },
+        {
+          "heading": "Evidence boundary: offline claims & Fabric IQ",
+          "body": "Source inspection distinguishes local backend execution from full offline browser operation: app/templates/index.html loads Plotly.js 2.24.1 from cdn.plot.ly and Google Fonts from fonts.googleapis.com. Additionally, while the README mentions Microsoft Fabric IQ, zero Fabric IQ imports or integration code exist in the repository—so no Fabric IQ integration is claimed here."
+        }
+      ],
+      "subsystems": [
+        {
+          "name": "FastAPI Routes (app/routes.py)",
+          "detail": "Exposes /, /api/llm-status, /api/llm-download, /api/datasets, /api/datasets/{filename}, /api/upload, and /api/visualize returning decoded Plotly JSON payloads."
+        },
+        {
+          "name": "Parser & Compatibility Checks (core/parser.py)",
+          "detail": "Runs AVX and disk-space compatibility checks (importing psutil), manages background GPT4All loading, and implements parse_prompt_heuristics() fallback."
+        },
+        {
+          "name": "Plotly Figure Builder (core/visualization.py)",
+          "detail": "Builds server-side Plotly Express figures from parsed intent and decodes binary arrays (decode_plotly_bdata) before sending JSON to the frontend."
+        },
+        {
+          "name": "Browser Workspace & Sample Datasets",
+          "detail": "Includes vanilla JS UI (app/static/script.js) with mode toggles, resize/relayout handling, session history, and bundled sample.csv / sample2.csv datasets."
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "Running without forcing a multi-gigabyte model download",
+          "resolution": "Background model loading checks for local presence first and defaults to allow_download=False, falling back automatically to the zero-RAM heuristic parser when no GGUF file is installed."
+        },
+        {
+          "challenge": "Packaging gap spotted during static audit",
+          "resolution": "core/parser.py imports psutil for hardware diagnostics, although psutil is not listed in requirements.txt—noted honestly as a reproducibility limitation."
+        },
+        {
+          "challenge": "Separating README marketing from verified runtime code",
+          "resolution": "Documented the Plotly.js CDN and Google Fonts external dependencies directly, and omitted the README-only Microsoft Fabric IQ integration claim because no corresponding code exists."
+        }
+      ],
+      "verification": [
+        {
+          "label": "Static source & endpoint audit",
+          "status": "Verified via GitHub API",
+          "detail": "Confirmed 7 FastAPI routes in app/routes.py, heuristic fallback tests in tests/test_parser.py, and CDN script tags in app/templates/index.html (16 commits, Jun 13–14, 2026)."
+        },
+        {
+          "label": "Walkthrough video link",
+          "status": "Verified HTTP 200",
+          "detail": "https://youtu.be/JBBlDOIb56A returned HTTP 200 during Milestone 3.2C link verification."
+        },
+        {
+          "label": "Hackathon award status",
+          "status": "No award claimed",
+          "detail": "Categorized as an Agents League Hackathon 2026 (Creative Apps track) project without claiming a win, ranking, or solo-team composition."
+        }
+      ],
+      "limitations": [
+        "Not 100% offline in the browser as shipped: Plotly.js (2.24.1) and Google Fonts load from external CDNs in app/templates/index.html.",
+        "README mentions Microsoft Fabric IQ, but no Fabric IQ SDK, API call, or integration code exists in the repository.",
+        "psutil is imported by core/parser.py but missing from requirements.txt.",
+        "Local GPT4All model (orca-mini-3b-gguf2-q4_0.gguf) requires a separate download and ~2.5 GB free disk space; tests/test_parser.py covers heuristic parsing rather than full LLM integration."
+      ],
+      "evidenceLinks": [
+        { "label": "Demo Video (YouTube)", "url": "https://youtu.be/JBBlDOIb56A" },
+        { "label": "FastAPI Routes (app/routes.py)", "url": "https://github.com/rajghosh06-dev/smart-visualization-agent/blob/main/app/routes.py" },
+        { "label": "Hybrid Parser (core/parser.py)", "url": "https://github.com/rajghosh06-dev/smart-visualization-agent/blob/main/core/parser.py" },
+        { "label": "Frontend Template (CDN tags)", "url": "https://github.com/rajghosh06-dev/smart-visualization-agent/blob/main/app/templates/index.html" }
+      ],
+      "relatedSlugs": ["nexus-ai-workspace", "urban-air-quality-analysis"]
+    }
+  ]
+}

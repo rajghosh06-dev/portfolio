@@ -6,49 +6,118 @@ type Theme = "light" | "dark";
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;
-  glassMode: boolean;
-  toggleGlassMode: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function getSystemTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getStoredTheme(): Theme | null {
+  try {
+    const value = window.localStorage.getItem("theme");
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(resolved: Theme, stored: Theme | null) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", resolved === "dark");
+
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.setAttribute("content", stored ?? "light dark");
+  }
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.setAttribute("content", resolved === "dark" ? "#141715" : "#F7F5F0");
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const [glassMode, setGlassMode] = useState(false);
+  const [storedOverride, setStoredOverride] = useState<Theme | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const storedTheme = localStorage.getItem("theme") as Theme | null;
-      const initialTheme =
-        storedTheme ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      const initialGlassMode = localStorage.getItem("glassMode") === "true";
+      const stored = getStoredTheme();
+      const resolved = stored ?? getSystemTheme();
 
-      setTheme(initialTheme);
-      setGlassMode(initialGlassMode);
-      applyPreferences(initialTheme, initialGlassMode);
+      setStoredOverride(stored);
+      setTheme(resolved);
+      applyTheme(resolved, stored);
       setIsHydrated(true);
     });
 
-    return () => window.cancelAnimationFrame(frame);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = (event: MediaQueryListEvent) => {
+      if (getStoredTheme() === null) {
+        const next: Theme = event.matches ? "dark" : "light";
+        setTheme(next);
+        applyTheme(next, null);
+      }
+    };
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== "theme") return;
+      const nextStored =
+        event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
+      const nextResolved = nextStored ?? getSystemTheme();
+      setStoredOverride(nextStored);
+      setTheme(nextResolved);
+      applyTheme(nextResolved, nextStored);
+    };
+
+    media.addEventListener("change", handleSystemChange);
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      media.removeEventListener("change", handleSystemChange);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   useEffect(() => {
     if (!isHydrated) return;
-    applyPreferences(theme, glassMode);
-  }, [glassMode, isHydrated, theme]);
+    applyTheme(theme, storedOverride);
+  }, [isHydrated, storedOverride, theme]);
 
   const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  };
+    const target: Theme = theme === "dark" ? "light" : "dark";
+    const system = getSystemTheme();
 
-  const toggleGlassMode = () => {
-    setGlassMode((current) => !current);
+    // Two-state override following system preference: remove stored override when returning to OS preference
+    if (target === system) {
+      try {
+        window.localStorage.removeItem("theme");
+      } catch {
+        // Ignore storage errors (private mode / blocked storage)
+      }
+      setStoredOverride(null);
+      setTheme(target);
+      applyTheme(target, null);
+      return;
+    }
+
+    try {
+      window.localStorage.setItem("theme", target);
+    } catch {
+      // Ignore storage errors (private mode / blocked storage)
+    }
+    setStoredOverride(target);
+    setTheme(target);
+    applyTheme(target, target);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, glassMode, toggleGlassMode }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -58,17 +127,4 @@ export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) throw new Error("useTheme must be used within ThemeProvider");
   return context;
-}
-
-function applyPreferences(theme: Theme, glassMode: boolean) {
-  if (theme === "dark") {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
-
-  document.documentElement.dataset.glassMode = glassMode ? "true" : "false";
-
-  localStorage.setItem("theme", theme);
-  localStorage.setItem("glassMode", String(glassMode));
 }

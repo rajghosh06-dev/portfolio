@@ -1,0 +1,76 @@
+{
+  "internships": [
+    {
+      "id": "cantilever-proternship-2026",
+      "organization": "Cantilever Labs",
+      "programme": "Proternship 2026",
+      "role": "AI/ML Intern",
+      "period": "June–August 2026",
+      "summary": "Built and demonstrated the Nexus AI Workspace internship project focusing on modular FastAPI services, Groq LLM API integration, document parsing, contextual querying, and academic workflow support.",
+      "highlights": [
+        "Internship scope covers the v1.0–v1.1 releases (June–August 2026), including FastAPI service architecture, Groq LLM integration, document parsing, contextual document querying, and architecture demonstration.",
+        "Later repository evolution to v3.0.0 (October 2026) occurred after the internship window and is documented separately from internship deliverables."
+      ],
+      "projects": [
+        {
+          "title": "Nexus AI Workspace",
+          "url": "https://github.com/rajghosh06-dev/nexus-ai-workspace/",
+          "scope": "Internship release: v1.0–v1.1 (Jun–Aug 2026). Post-internship update: v3.0.0 (Oct 2026).",
+          "description": "Modular FastAPI AI workspace combining Groq LLM API integration, document parsing, contextual querying, and academic workflow support."
+        }
+      ]
+    },
+    {
+      "id": "microsoft-elevate-2025-26",
+      "organization": "Microsoft Elevate & AICTE",
+      "programme": "Internship Capstone Suite",
+      "role": "Emerging Technologies Intern",
+      "period": "December 2025 – January 2026",
+      "summary": "Completed three separate project outputs under a single internship programme spanning Python CLI development, applied machine learning workflows, and Power BI academic analytics.",
+      "highlights": [
+        "Personal Notes Manager was completed under the Azure track as a local Python CLI with JSON persistence and unit tests; it does not contain Azure SDK, cloud API, or Azure deployment code.",
+        "Student AI Workflow implements Python, pandas, scikit-learn (Logistic Regression with StandardScaler), and a Power BI workbook; Power Automate and Copilot Studio are optional future extensions."
+      ],
+      "projects": [
+        {
+          "title": "Personal Notes Manager",
+          "url": "https://github.com/rajghosh06-dev/personal-notes-manager/",
+          "scope": "Azure track · Local Python CLI",
+          "description": "Command-line notes manager supporting add, view, search, and delete operations with JSON-based persistent storage and unittest coverage."
+        },
+        {
+          "title": "Student AI Workflow",
+          "url": "https://github.com/rajghosh06-dev/student-ai-workflow/",
+          "scope": "Python ML + Power BI workbook",
+          "description": "Extends a student marks workbook with a pandas and scikit-learn pipeline (StandardScaler + Logistic Regression) and processed prediction outputs."
+        },
+        {
+          "title": "Student Performance Dashboard",
+          "url": "https://github.com/rajghosh06-dev/student-performance-dashboard/",
+          "scope": "Power BI Desktop + Excel + DAX",
+          "description": "Interactive Power BI dashboard with DAX measures, slicers, and conditional formatting for academic performance analysis."
+        }
+      ]
+    },
+    {
+      "id": "edunet-shell-2025",
+      "organization": "Edunet Foundation & Shell",
+      "programme": "AICTE Skills4Future",
+      "role": "Green Skills & AI Intern",
+      "period": "June–July 2025",
+      "summary": "Explored environmental air-quality data through preprocessing, meteorological exploration, pollutant modelling, visualization, and model evaluation.",
+      "highlights": [
+        "Repository documentation and Week 1–4 artifacts were uploaded in August–September 2025 following the June–July internship period.",
+        "Kept distinct from the later 2026 R-based Urban Air Quality Index & Pollutant Drift Analysis academic project."
+      ],
+      "projects": [
+        {
+          "title": "Pollution Drift Predictor",
+          "url": "https://github.com/rajghosh06-dev/Pollution-Drift-Predictor/",
+          "scope": "Internship project (documented Aug–Sep 2025)",
+          "description": "Environmental data preprocessing, pollutant modelling, evaluation notebooks, and interactive prediction interface prototypes."
+        }
+      ]
+    }
+  ]
+}

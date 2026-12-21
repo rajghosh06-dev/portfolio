@@ -1,61 +1,685 @@
 {
   "projects": [
     {
-      "title": "Campus Connect Portal",
-      "category": "Web Platform",
-      "summary": "Java and MySQL portal shaped around modular student workflows.",
-      "description": "A full-stack campus portal organized with DAO and Servlet architecture, aimed at keeping the backend maintainable while supporting real student-facing interactions.",
-      "stack": ["Java", "MySQL", "Servlets", "DAO Pattern"],
-      "highlights": [
-        "Focused on modular backend separation instead of monolithic logic.",
-        "Designed for cleaner academic and campus-oriented workflows.",
-        "Represents my interest in structure-first system design."
+      "slug": "axora-desktop",
+      "anchorId": "axora-desktop",
+      "title": "AXORA Desktop",
+      "category": "Software Engineering",
+      "classification": "Personal Project",
+      "tier": "featured",
+      "timelineGroup": "currently-building",
+      "featured": true,
+      "sortOrder": 1,
+      "status": "Active Development",
+      "period": "Started September 2026 · Ongoing",
+      "timeframe": "Sep 2026 – Present",
+      "role": "Personal project · AI-assisted / vibe-coded workflow directed by Rishit Ghosh",
+      "summary": "Local-first desktop workstation suite actively built across two distinct desktop implementations: native Windows (WinUI 3, .NET 9, C# 13) and cross-platform (Tauri v2, React 18, TypeScript, Rust).",
+      "description": "Privacy-focused workstation suite structured around offline OCR, a text normalization orchestrator with per-page failure isolation, encrypted container storage (Argon2id + AES-256-GCM), spaced-repetition flashcards, and structured QA gates. Developed through an iterative AI-assisted, vibe-coding workflow where I direct product scope, architecture, task breakdown, agent orchestration, debugging, root-cause investigation, and verification.",
+      "stack": [
+        "C# 13",
+        ".NET 9 / WinUI 3",
+        "Rust",
+        "Tauri v2",
+        "TypeScript",
+        "React"
       ],
-      "image": "/images/illustration-1.svg",
-      "note": "Architecture-focused academic build"
+      "highlights": [
+        "Two intentionally separate runtime tracks documented in docs/ARCHITECTURE.md—native WinUI 3 and cross-platform Tauri v2.",
+        "Authoritative normalization pipeline isolating single-page extraction failures without aborting multi-page documents.",
+        "Active development project with no public binary release or license file published yet; physical WIA scanner, Android 16 Wi-Fi Direct, and formal screen-reader readout remain pending."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/AXORA-DESKTOP",
+      "caseStudyAvailable": true,
+      "link": "https://github.com/rajghosh06-dev/AXORA-DESKTOP"
     },
     {
-      "title": "Employee Management System",
-      "category": "Systems",
-      "summary": "CLI-based C project centered on records, payroll logic, and linked lists.",
-      "description": "A command-line employee management application built in C using linked lists, dynamic memory allocation, and salary-processing logic with deductions and tax estimation.",
-      "stack": ["C", "Linked Lists", "CLI", "Dynamic Memory"],
-      "highlights": [
-        "Built core CRUD-style flows without relying on high-level frameworks.",
-        "Included salary computation with allowances, deductions, and estimates.",
-        "Strengthened debugging discipline and low-level problem solving."
+      "slug": "aetherdesk-mobile",
+      "anchorId": "aetherdesk-mobile",
+      "title": "AetherDesk Mobile",
+      "category": "Software Engineering",
+      "classification": "Personal Project",
+      "tier": "additional",
+      "timelineGroup": "personal",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Paused — Planned continuation",
+      "period": "June 2026 · Paused",
+      "timeframe": "Jun 2026",
+      "role": "Personal Android project (18 commits recorded under rajghosh06-dev)",
+      "summary": "Hybrid Android productivity application pairing a Kotlin/Jetpack Compose shell with a WebView workspace, ML Kit document scanning, PDF tooling, and on-device model-management hooks.",
+      "description": "Personal Android application built with Kotlin, Jetpack Compose (Material 3), and an embedded HTML/CSS/JavaScript WebView connected through AndroidBridge.kt. Integrates Google ML Kit Document Scanner, PdfDocument/PdfRenderer utilities, FileProvider sharing, notifications, and MediaPipe GenAI dependencies. Currently paused with planned continuation; not classified as active, completed, or abandoned.",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android WebView",
+        "HTML / CSS / JS",
+        "ML Kit Scanner",
+        "MediaPipe GenAI"
       ],
-      "image": "/images/illustration-2.svg",
-      "note": "Strong systems-programming exercise"
+      "highlights": [
+        "Verified Gradle configuration sets minSdk = 34 (Android 14) and compileSdk/targetSdk = 36 (Android 16)—overriding stale README wording.",
+        "License metadata omitted here pending resolution of a LICENSE (MIT) vs. README (All Rights Reserved) discrepancy in the source repository.",
+        "Model files require network download permission when fetched; blanket '100% offline' claims are intentionally omitted."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/aetherDesk-mobile",
+      "caseStudyAvailable": true,
+      "link": "https://github.com/rajghosh06-dev/aetherDesk-mobile"
     },
     {
-      "title": "OSS Club - Milestones Timeline",
+      "slug": "smart-visualization-agent",
+      "anchorId": "smart-visualization-agent",
+      "title": "Smart Visualization Agent",
+      "category": "AI & Machine Learning",
+      "classification": "Hackathon Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Hackathon Project (Agents League 2026)",
+      "period": "June 2026",
+      "timeframe": "Jun 2026",
+      "role": "Agents League Hackathon 2026 — Creative Apps track (16 commits recorded under rajghosh06-dev)",
+      "summary": "FastAPI and Plotly web application that ingests CSV/XLSX datasets and translates natural-language prompts into interactive charts using a local GPT4All model with rule-based fallback.",
+      "description": "Built for the Agents League Hackathon 2026 (Creative Apps track). Combines FastAPI, Pandas, OpenPyXL, Plotly Express, an optional local quantized GPT4All model (orca-mini-3b-gguf2-q4_0.gguf), and a zero-RAM heuristic parser fallback. Verified source code loads Plotly.js and Google Fonts from external CDNs at runtime, so local inference is distinguished from full offline operation; no Microsoft Fabric IQ code integration is present in the source repository.",
+      "stack": [
+        "Python / FastAPI",
+        "Pandas & OpenPyXL",
+        "GPT4All (local LLM)",
+        "Plotly Express / Plotly.js",
+        "Heuristic Parser",
+        "pytest"
+      ],
+      "highlights": [
+        "Heuristic rule-based fallback works without downloading the 3B quantized model and is covered by tests/test_parser.py.",
+        "No winning position, award, or Microsoft Fabric IQ code integration is claimed.",
+        "Runtime Plotly.js CDN dependency noted honestly rather than repeating a '100% offline' badge."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/smart-visualization-agent",
+      "demo": "https://youtu.be/JBBlDOIb56A",
+      "caseStudyAvailable": true,
+      "link": "https://github.com/rajghosh06-dev/smart-visualization-agent"
+    },
+    {
+      "slug": "scientific-ml-winter-school",
+      "anchorId": "scientific-ml-winter-school",
+      "title": "Collaborative Scientific Machine Learning Project",
+      "category": "AI & Machine Learning",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "featured": false,
+      "sortOrder": 2,
+      "status": "Programme Work (No Reported Award)",
+      "period": "December 2026",
+      "timeframe": "Dec 2026",
+      "role": "Collaborative academic programme project (ACM India Winter School 2026)",
+      "summary": "Collaborative technical work exploring operator learning, uncertainty quantification, out-of-distribution detection, equation discovery, and explainability around a shared dataset.",
+      "description": "Conducted during the ACM India Winter School 2026 collaborative technical project / hackathon at CSIR-NIDSA, Bengaluru. Teams worked on a shared dataset with a common objective of identifying optimized model and scale configurations. This technical project is separate from the Research Paper Review Competition and did not result in a reported winning position or award.",
+      "stack": [
+        "FlexibleFNO1d",
+        "Conformal Prediction",
+        "rank_max OOD",
+        "Weak-form SINDy",
+        "Integrated Gradients"
+      ],
+      "highlights": [
+        "Explored five complementary trustworthy scientific ML components shown in the interactive component map below.",
+        "High-level conceptual overview only; private programme dataset, source code, and submission artifacts are intentionally not published."
+      ],
+      "relatedLinks": [
+        {
+          "label": "ACM Winter School record",
+          "url": "/achievements#winter-school-heading",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "hasComponentMap": true
+    },
+    {
+      "slug": "urban-air-quality-analysis",
+      "anchorId": "urban-air-quality-analysis",
+      "title": "Urban Air Quality Index & Pollutant Drift Analysis",
+      "category": "Data & Analytics",
+      "classification": "Collaborative Project",
+      "tier": "featured",
+      "timelineGroup": "2026",
+      "featured": true,
+      "sortOrder": 3,
+      "status": "Academic PBL · Automated Refresh",
+      "period": "Sep–Oct 2026 (automated data refreshes through Dec 2026)",
+      "timeframe": "Sep–Oct 2026",
+      "role": "Collaborative academic PBL (Statistics for Machine Learning, Code-Crew-Nexus)",
+      "summary": "Multi-station R statistical machine learning study quantifying seasonal pollutant drift and forecasting next-day AQI risks across Hyderabad and India representative stations.",
+      "description": "Combines OpenAQ air-quality measurements and Open-Meteo meteorological history across 21 unique physical stations (7 Hyderabad, 15 India representative) under a verified-subset AQI policy (VERIFIED_SUBSET_PM25_PM10_O3). Implements data engineering, statistical inference, Multiple Linear Regression, Logistic Regression, PCA / K-Means, and RBF SVM alongside a static GitHub Pages presentation. Note: human engineering commits concluded in early October 2026; subsequent repository commits are automated GitHub Actions data refreshes.",
+      "stack": [
+        "R",
+        "Statistical Inference",
+        "MLR / Logistic / RBF SVM",
+        "PCA & K-Means",
+        "OpenAQ & Open-Meteo",
+        "GitHub Actions"
+      ],
+      "highlights": [
+        "Honest baseline benchmarking: the persistence benchmark achieved lower MAE than the selected MLR family on frozen TEST and holdout evaluations.",
+        "RBF SVM and Logistic Model B showed complementary strengths across India and Hyderabad out-of-sample tests rather than universal dominance.",
+        "Kept distinct from the 2025 Python-based Pollution Drift Predictor internship project."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis",
+      "demo": "https://code-crew-nexus.github.io/UrbanAirQualityIndex-PollutantDriftAnalysis/",
+      "caseStudyAvailable": true,
+      "link": "https://github.com/Code-Crew-Nexus/UrbanAirQualityIndex-PollutantDriftAnalysis"
+    },
+    {
+      "slug": "aeroload-ai",
+      "anchorId": "aeroload-ai",
+      "title": "AeroLoad-AI",
+      "category": "AI & Machine Learning",
+      "classification": "Academic Project",
+      "tier": "featured",
+      "timelineGroup": "2026",
+      "featured": true,
+      "sortOrder": 4,
+      "status": "Academic Project · Live Demo",
+      "period": "September–October 2026",
+      "timeframe": "Sep–Oct 2026",
+      "role": "Recorded commits by Rishit Ghosh (B.Tech 3rd-year, 1st-sem AI-PBL)",
+      "summary": "Deterministic Constraint Satisfaction Problem engine modeling aircraft cargo weight-and-balance limits and hazardous-material separation rules.",
+      "description": "Classical AI engine combining unary bay-capacity filtering, AC-3 arc consistency propagation, MRV/LCV backtracking search, best-improvement hill-climbing local search, a symmetric hazard knowledge base, and an explainability layer inside a Streamlit + Plotly console. Scoped strictly as an educational simulation—not certified or intended for operational flight dispatch.",
+      "stack": [
+        "Python",
+        "CSP & AC-3",
+        "Backtracking (MRV/LCV)",
+        "Hill Climbing",
+        "Streamlit",
+        "Plotly"
+      ],
+      "highlights": [
+        "Separates hard safety constraints (capacity, CG limits, lateral balance, hazard pairs) from soft balance optimization.",
+        "Automated test suite is kept local-only per commit history (ab34a37); interactive Streamlit console verified HTTP 200."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/aeroload-ai",
+      "demo": "https://aeroload-ai.streamlit.app/",
+      "caseStudyAvailable": true,
+      "link": "https://github.com/rajghosh06-dev/aeroload-ai"
+    },
+    {
+      "slug": "nexus-ai-workspace",
+      "anchorId": "nexus-ai-workspace",
+      "title": "Nexus AI Workspace",
+      "category": "AI & Machine Learning",
+      "classification": "Internship Project",
+      "tier": "featured",
+      "timelineGroup": "2026",
+      "featured": true,
+      "sortOrder": 5,
+      "internshipId": "cantilever-proternship-2026",
+      "status": "Internship + Post-Internship v3.0",
+      "period": "Jun–Aug 2026 (v1.0–v1.1) · Oct 2026 (v3.0.0 tag)",
+      "timeframe": "Jun–Oct 2026",
+      "role": "Solo repository commits by Rishit Ghosh (Cantilever Labs Proternship 2026)",
+      "summary": "Fresh multi-service AI workspace replacing an archived Chainlit predecessor—combining FastAPI/Flask services, local FAISS RAG, LLM routing, and an academic dual-agent review workflow.",
+      "description": "Three isolated local services (nexus-ai FastAPI, nexus-academic-agent FastAPI, and nexus-gamer Flask) orchestrated via start.bat and a PyInstaller launcher. Built fresh after an earlier archived Chainlit-based predecessor (nexus-ai) hit customization limits. Internship deliverables cover v1.0.0 (July 12, 2026) and v1.1.0 (August 11, 2026). A later post-internship Git tag, v3.0.0 (October 26, 2026), added multimodal document ingestion, thread lifecycle controls, Scholar Mode artifacts, and Web Speech dictation.",
+      "stack": [
+        "Python / FastAPI / Flask",
+        "Groq & Gemini APIs",
+        "FAISS RAG",
+        "SQLite",
+        "HTML / CSS / JS",
+        "PyMuPDF"
+      ],
+      "highlights": [
+        "v1.0.0 (Jul 2026) & v1.1.0 (Aug 2026): delivered during the June–August 2026 Cantilever Labs Proternship.",
+        "v3.0.0 (Oct 2026 Git tag): independent post-internship evolution introducing multimodal ingestion and UI refinements."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/nexus-ai-workspace",
+      "relatedLinks": [
+        {
+          "label": "Cantilever Labs internship",
+          "url": "/achievements#cantilever-proternship-2026",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": true,
+      "link": "https://github.com/rajghosh06-dev/nexus-ai-workspace"
+    },
+    {
+      "slug": "personal-notes-manager",
+      "anchorId": "personal-notes-manager",
+      "title": "Personal Notes Manager",
+      "category": "Software Engineering",
+      "classification": "Internship Project",
+      "tier": "additional",
+      "timelineGroup": "2025-26",
+      "suiteGroup": "microsoft-elevate-2025-26",
+      "internshipId": "microsoft-elevate-2025-26",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Internship Output",
+      "period": "Dec 2025 – Jan 2026",
+      "timeframe": "2025–26",
+      "role": "Solo internship output (Microsoft Elevate & AICTE — Azure track)",
+      "summary": "Lightweight Python CLI notes manager supporting add, view, search, and delete operations with JSON persistence and unittest coverage.",
+      "description": "Completed under the Azure track of the Microsoft Elevate internship (published January 20, 2026) using only Python built-in libraries (json, os, unittest) and a modular scripts/utils/tests layout. Azure Functions and Copilot Studio appear in the README strictly as optional future extensions—no Azure SDK, cloud API, or deployment code is implemented.",
+      "stack": [
+        "Python",
+        "JSON Storage",
+        "CLI",
+        "unittest"
+      ],
+      "highlights": [
+        "Zero external runtime dependencies; reproducible local JSON persistence.",
+        "Clarified scope: Azure was the internship track, not an implemented cloud backend."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/personal-notes-manager/",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/personal-notes-manager/"
+    },
+    {
+      "slug": "student-ai-workflow",
+      "anchorId": "student-ai-workflow",
+      "title": "Student AI Workflow",
+      "category": "Data & Analytics",
+      "classification": "Internship Project",
+      "tier": "additional",
+      "timelineGroup": "2025-26",
+      "suiteGroup": "microsoft-elevate-2025-26",
+      "internshipId": "microsoft-elevate-2025-26",
+      "featured": false,
+      "sortOrder": 2,
+      "status": "Internship Output",
+      "period": "Dec 2025 – Jan 2026",
+      "timeframe": "2025–26",
+      "role": "Solo internship output (Microsoft Elevate & AICTE)",
+      "summary": "Student marks workflow pairing a Python/scikit-learn pipeline (StandardScaler + Logistic Regression) with a Power BI Desktop workbook.",
+      "description": "Extends an Excel student marks dataset and Power BI workbook with Python training and inference scripts (pandas, scikit-learn, joblib, openpyxl) that export timestamped prediction CSVs. Because the binary Pass label is rule-derived from the same mark features used as model inputs, this serves as an exploratory workflow exercise rather than a generalizable predictive study. Power Automate and Copilot Studio are listed as optional future extensions.",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Logistic Regression",
+        "Power BI"
+      ],
+      "highlights": [
+        "End-to-end script pipeline reading raw Excel marks and exporting processed prediction files.",
+        "Power Automate and Copilot Studio are documented as optional extensions, not implemented integrations."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/student-ai-workflow/",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/student-ai-workflow/"
+    },
+    {
+      "slug": "student-performance-dashboard",
+      "anchorId": "student-performance-dashboard",
+      "title": "Student Performance Dashboard",
+      "category": "Data & Analytics",
+      "classification": "Internship Project",
+      "tier": "additional",
+      "timelineGroup": "2025-26",
+      "suiteGroup": "microsoft-elevate-2025-26",
+      "internshipId": "microsoft-elevate-2025-26",
+      "featured": false,
+      "sortOrder": 3,
+      "status": "Internship Output",
+      "period": "Dec 2025 – Jan 2026",
+      "timeframe": "2025–26",
+      "role": "Solo internship output (Microsoft Elevate & AICTE)",
+      "summary": "Interactive Power BI dashboard analyzing subject averages, grade distributions, and pass/fail ratios using Excel inputs and DAX measures.",
+      "description": "Power BI Desktop capstone workbook (.pbix) built on an Excel dataset with calculated DAX measures, slicers for subject, grade, and result, bar and pie summaries, and conditional formatting. Individual student names from the sample dataset are intentionally omitted from this portfolio.",
+      "stack": [
+        "Power BI Desktop",
+        "DAX",
+        "Excel"
+      ],
+      "highlights": [
+        "Interactive filtering across subjects, grades, and pass/fail outcomes.",
+        "Accompanied by PDF/PPTX presentation exports and dashboard screenshots in the repository."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/student-performance-dashboard/",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/student-performance-dashboard/"
+    },
+    {
+      "slug": "campus-connect-hub",
+      "anchorId": "campus-connect-hub",
+      "title": "Campus Connect Hub",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Academic Project",
+      "period": "October–November 2025",
+      "timeframe": "Oct–Nov 2025",
+      "role": "Collaborative academic project (CampusConnectHub; commits by rajghosh06-dev and Starcloud-retro)",
+      "summary": "Role-based campus management desktop GUI built with Java AWT/Swing, MySQL, and JDBC supporting Admin, Faculty, and Student workflows.",
+      "description": "Modular desktop application organized across awt-version/ and swing-version/ directories with dedicated DAO, model, and UI packages backed by MySQL/JDBC. Implements role-based login redirection, modular dashboards, event management, notice boards, and feedback panels structured around Third Normal Form (3NF) schema documentation.",
+      "stack": [
+        "Java AWT / Swing",
+        "MySQL",
+        "JDBC",
+        "DAO / Model / UI"
+      ],
+      "highlights": [
+        "Separates database access (DAO), domain models, and role-specific Swing/AWT interface screens.",
+        "Collaborative organization repository—not presented as sole individual authorship."
+      ],
+      "repository": "https://github.com/CampusConnectHub/campus-connect-client",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/CampusConnectHub/campus-connect-client"
+    },
+    {
+      "slug": "calculator-awt",
+      "anchorId": "calculator-awt",
+      "title": "Calculator-AWT",
+      "category": "Academic Systems",
+      "classification": "Academic Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 2,
+      "status": "Academic Project",
+      "period": "September–October 2025",
+      "timeframe": "Sep–Oct 2025",
+      "role": "Solo Java GUI exercise (3 commits recorded under rajghosh06-dev)",
+      "summary": "Event-driven desktop calculator built with Java AWT demonstrating layout structuring and basic arithmetic handling.",
+      "description": "Compact Java AWT desktop GUI implementation (AWTCalculator/Calculator.java) exploring event listeners, display state updates, and basic arithmetic operations.",
+      "stack": [
+        "Java",
+        "AWT",
+        "Event-Driven GUI"
+      ],
+      "highlights": [
+        "Single-class modular AWT interface compiled cleanly without external frameworks."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/Calculator-AWT",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/Calculator-AWT"
+    },
+    {
+      "slug": "oss-club-timeline",
+      "anchorId": "oss-club-timeline",
+      "title": "OSS Club Events Timeline",
       "category": "Open Source",
-      "summary": "Contributor-friendly timeline redesign for the OSS Club experience.",
-      "description": "A modular HTML, CSS, and JavaScript redesign of the OSS Club events timeline, with attention to documentation quality and maintainable front-end structure.",
-      "stack": ["HTML", "CSS", "JavaScript", "Documentation"],
-      "highlights": [
-        "Reworked presentation with cleaner modular structure.",
-        "Improved contributor readability and documentation flow.",
-        "Reflects my interest in polished interfaces and reusable front-end patterns."
+      "classification": "Open-Source Contribution",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 3,
+      "status": "Fork Branch Contribution",
+      "period": "September–October 2025",
+      "timeframe": "Sep–Oct 2025",
+      "role": "Fork branch contribution (29 commits ahead of main; 0 upstream PRs)",
+      "summary": "Events timeline section developed on the events-timeline-section branch of a fork of the GCET Open Source Foundation website.",
+      "description": "Added structured events timeline UI and updates across HTML, CSS, and JavaScript inside the events-timeline-section branch of rajghosh06-dev/oss-website (fork of GCET-Open-Source-Foundation/gcet-open-source-foundation.github.io; Sep 30 – Oct 5, 2025; 29 commits ahead, 46 files changed). Zero upstream pull requests or merges were found; preserved accurately as forked-branch work.",
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Git Fork Workflow"
       ],
-      "image": "/images/illustration-3.svg",
-      "note": "Open-source oriented redesign work",
-      "link": "https://github.com/rajghosh06-dev/oss-website"
+      "highlights": [
+        "Links directly to the events-timeline-section branch rather than claiming ownership or merge into the upstream site.",
+        "Kept distinct from OSS Club GCET membership recorded on Achievements."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/oss-website/tree/events-timeline-section",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/oss-website/tree/events-timeline-section"
     },
     {
-      "title": "Hybrid Rescue-Raptor",
-      "category": "AI Concept",
-      "summary": "Emergency-rescue robo-drone concept proposed for hackathon problem solving.",
-      "description": "A concept for an AI-assisted hybrid robo-drone that combines autonomous support, thermal imaging, and robotic arms to assist emergency rescue scenarios.",
-      "stack": ["AI Systems", "Thermal Imaging", "Robotics", "Hackathon Ideation"],
-      "highlights": [
-        "Framed around real-world emergency response needs.",
-        "Combined AI thinking with hardware-oriented rescue concepts.",
-        "Included collaborative pitching and system-level reasoning."
+      "slug": "employee-management-system",
+      "anchorId": "employee-management-system",
+      "title": "Employee Management System",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 4,
+      "status": "Academic Project",
+      "period": "2025",
+      "timeframe": "2025",
+      "role": "4-member PPS-2 team (Rishit Ghosh, M. Sai Krishna, Shaik Zaheer Abbas, Y. Karthik)",
+      "summary": "CLI-based C application using singly linked lists and dynamic memory allocation for employee records and payroll calculation.",
+      "description": "Command-line records and payroll system (EMSv2.c) built for Programming for Problem Solving (PPS-2) coursework at GCET. Uses singly linked lists and dynamic allocation to manage employee records and compute allowances (DA, TA, bonus), deductions (tax, PF, leave penalties), and monthly or yearly salary summaries. A separate circular linked list coursework repository exists and is kept distinct rather than merged here.",
+      "stack": [
+        "C",
+        "Singly Linked Lists",
+        "Dynamic Memory",
+        "CLI"
       ],
-      "image": "/images/illustration-1.svg",
-      "note": "Hackathon concept and technical pitch"
+      "highlights": [
+        "Credits all four team members listed in the EMSv2.c source header.",
+        "Kept strictly separate from the circular linked list coursework variant."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/employee-management-system",
+      "relatedLinks": [
+        {
+          "label": "Separate CLL coursework variant",
+          "url": "https://github.com/rajghosh06-dev/Employee-Management-System-using-CLL",
+          "internal": false
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/employee-management-system"
+    },
+    {
+      "slug": "pollution-drift-predictor",
+      "anchorId": "pollution-drift-predictor",
+      "title": "Pollution Drift Predictor",
+      "category": "AI & Machine Learning",
+      "classification": "Internship Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "internshipId": "edunet-shell-2025",
+      "featured": false,
+      "sortOrder": 5,
+      "status": "Internship Project",
+      "period": "Jun–Jul 2025 (repo uploaded Aug–Sep 2025)",
+      "timeframe": "Jun–Jul 2025",
+      "role": "Solo internship repository (Edunet Foundation & Shell / AICTE Skills4Future)",
+      "summary": "Environmental ML project predicting Suspended Particulate Matter (SPM) from SO2 and NO2 concentrations with weekly notebooks and prototype web apps.",
+      "description": "Four-week internship deliverable covering exploratory data analysis, preprocessing, Linear Regression modeling (StandardScaler, 80/20 train/test split on historical air-quality data in WEEK2/scripts/train_model.py), residual visualization, and prototype Streamlit/Flask prediction apps (WEEK3/apps/app_streamlit.py, app_flask.py). Repository documentation notes R² 0.7933, MAE 40.9481, and MSE 4788.4482 in WEEK2/model_metrics.md for that Linear Regression run. Kept separate from the later 2026 R-based Urban Air Quality Analysis project.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Linear Regression",
+        "Streamlit / Flask",
+        "Jupyter Notebooks"
+      ],
+      "highlights": [
+        "Documented Week 2 Linear Regression holdout metrics: R² 0.7933, MAE 40.9481, MSE 4788.4482 (WEEK2/model_metrics.md); no unsupported Random Forest scores claimed.",
+        "Repository commits run Aug–Sep 2025 following the June–July 2025 internship period."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/Pollution-Drift-Predictor/",
+      "relatedLinks": [
+        {
+          "label": "Edunet & Shell internship",
+          "url": "/achievements#edunet-shell-2025",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/Pollution-Drift-Predictor/"
+    },
+    {
+      "slug": "attention-heatmap-explorer",
+      "anchorId": "attention-heatmap-explorer",
+      "title": "Attention Heatmap Explorer",
+      "category": "AI & Machine Learning",
+      "classification": "Academic Project",
+      "tier": "supporting",
+      "timelineGroup": "foundational",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Technical Experiment",
+      "period": "March 2026",
+      "timeframe": "Mar 2026",
+      "role": "Solo learning notebook (8 commits recorded under rajghosh06-dev)",
+      "summary": "Educational Jupyter notebook computing Query-Key-Value self-attention weights in PyTorch and plotting them as heatmaps with Matplotlib.",
+      "description": "Compact Transformer-fundamentals experiment (Attention-Heatmap-Explorer.ipynb) defining sample tokens, computing Query/Key/Value projections and attention weights, visualizing weight matrices as heatmaps, and exporting plots.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Matplotlib",
+        "Jupyter Notebook"
+      ],
+      "highlights": [
+        "Hands-on technical exploration rather than a full NLP application."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/attention-heatmap-explorer",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/attention-heatmap-explorer"
+    },
+    {
+      "slug": "programming-for-problem-solving",
+      "anchorId": "programming-for-problem-solving",
+      "title": "Programming for Problem Solving",
+      "category": "Academic Systems",
+      "classification": "Academic Project",
+      "tier": "supporting",
+      "timelineGroup": "foundational",
+      "featured": false,
+      "sortOrder": 2,
+      "status": "Coursework Archive",
+      "period": "November 2025",
+      "timeframe": "Nov 2025",
+      "role": "Foundational C/C++ coursework repository (5 commits)",
+      "summary": "Structured collection of foundational C and C++ programming exercises covering core problem-solving coursework.",
+      "description": "Archived introductory coursework repository grouping C and C++ lab programs practiced during foundational programming modules—distinct from the larger multi-year Programming-Related archive.",
+      "stack": [
+        "C",
+        "C++"
+      ],
+      "highlights": [
+        "Foundational academic practice rather than a standalone software product."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/Programming-for-Problem-Solving",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/Programming-for-Problem-Solving"
+    },
+    {
+      "slug": "car-store-deque",
+      "anchorId": "car-store-deque",
+      "title": "Car Store Management System using Deque",
+      "category": "Academic Systems",
+      "classification": "Academic Project",
+      "tier": "supporting",
+      "timelineGroup": "foundational",
+      "featured": false,
+      "sortOrder": 3,
+      "status": "Data Structures Exercise",
+      "period": "September 2025",
+      "timeframe": "Sep 2025",
+      "role": "Solo C data-structures coursework (6 commits)",
+      "summary": "Menu-driven C CLI managing car inventory records via a doubly linked deque supporting front/rear insertion, removal, and model search.",
+      "description": "Implements struct Car with prev/next pointers in Car-Store-Management-System.c, allowing new arrivals at the rear, priority additions at the front, front/rear removals, and model-name search.",
+      "stack": [
+        "C",
+        "Doubly Linked Deque",
+        "CLI"
+      ],
+      "highlights": [
+        "Verified operations directly in PROGRAM/Car-Store-Management-System.c."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/CAR-STORE-MANAGEMENT-SYSTEM-using-DEQUE",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/CAR-STORE-MANAGEMENT-SYSTEM-using-DEQUE"
+    },
+    {
+      "slug": "calculator-system",
+      "anchorId": "calculator-system",
+      "title": "Calculator System",
+      "category": "Academic Systems",
+      "classification": "Academic Project",
+      "tier": "supporting",
+      "timelineGroup": "foundational",
+      "featured": false,
+      "sortOrder": 4,
+      "status": "Foundational C CLI",
+      "period": "August 2025",
+      "timeframe": "Aug 2025",
+      "role": "Solo C CLI exercise (14 commits)",
+      "summary": "Menu-driven C command-line calculator implementing basic arithmetic and trigonometric functions with division-by-zero checks.",
+      "description": "Single-file C program (CalculatorSYS.c) providing menu-driven basic operations (addition, subtraction, multiplication, division with zero check, modulus) and trigonometric operations (sin, cos, tan, cot, sec, csc) in degrees.",
+      "stack": [
+        "C",
+        "math.h",
+        "CLI"
+      ],
+      "highlights": [
+        "Scoped strictly to operations confirmed inside CalculatorSYS.c."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/calculator-system",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/calculator-system"
+    },
+    {
+      "slug": "hybrid-rescue-raptor",
+      "anchorId": "hybrid-rescue-raptor",
+      "title": "Hybrid Rescue-Raptor",
+      "category": "AI & Machine Learning",
+      "classification": "Historical Concept",
+      "tier": "historical",
+      "timelineGroup": "2024",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Concept Proposal (SIH 2024)",
+      "period": "2024",
+      "timeframe": "2024",
+      "role": "Team concept & technical pitch (Smart India Hackathon 2024 inter-college selection)",
+      "summary": "Emergency-rescue robo-drone concept proposal combining autonomous navigation, thermal imaging, and robotic arms for Smart India Hackathon 2024.",
+      "description": "Historical hackathon ideation and technical pitch presented during the Smart India Hackathon 2024 inter-college selection round. Preserved strictly as a selection-stage concept proposal—no public repository, national-level award, or completed operational drone prototype is claimed.",
+      "stack": [
+        "Concept Architecture",
+        "Thermal Imaging (Proposed)",
+        "Hackathon Pitch"
+      ],
+      "highlights": [
+        "Presented during Smart India Hackathon 2024 inter-college selection.",
+        "No associated public codebase or functioning hardware prototype."
+      ],
+      "relatedLinks": [
+        {
+          "label": "SIH 2024 recognition",
+          "url": "/achievements#sih-2024",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false
+    },
+    {
+      "slug": "programming-related",
+      "anchorId": "programming-related",
+      "title": "Programming-Related",
+      "category": "Developer Tooling",
+      "classification": "Supporting Tooling",
+      "tier": "supporting",
+      "timelineGroup": "supporting",
+      "featured": false,
+      "sortOrder": 1,
+      "status": "Coursework Archive & Tooling",
+      "period": "February 2026 – Present",
+      "timeframe": "Feb 2026 – Present",
+      "role": "Solo coursework archive & README automation pipeline",
+      "summary": "Structured 1st–3rd year CS coursework archive paired with a Python README generator, asset validator, PowerShell wrappers, and GitHub Actions sync.",
+      "description": "Organizes college programming labs across multiple languages and subjects alongside custom documentation automation in .github/readme-automation/ (repository analysis, README generation, directory updates, asset validation), PowerShell compatibility wrappers, and a scheduled GitHub Actions workflow published to GitHub Pages. Automated README sync commits are distinct from human coursework updates.",
+      "stack": [
+        "Python",
+        "PowerShell",
+        "GitHub Actions",
+        "C / Java / R / HTML"
+      ],
+      "highlights": [
+        "Automated directory indexing and README link validation running via scheduled GitHub Actions.",
+        "Live static coursework directory served via GitHub Pages (HTTP 200)."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/programming-related",
+      "demo": "https://rajghosh06-dev.github.io/programming-related/",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/programming-related"
     }
   ]
 }
