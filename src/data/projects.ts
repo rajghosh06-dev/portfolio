@@ -41,6 +41,7 @@ export type Project = {
   slug: string;
   anchorId: string;
   title: string;
+  subtitle?: string;
   category: ProjectCategory;
   classification: ProjectClassification;
   tier: ProjectTier;
@@ -176,6 +177,12 @@ function assertValidProjects(entries: Project[]): Project[] {
           `Project "${project.slug}" in suiteGroup "microsoft-elevate-2025-26" must belong to timelineGroup "2025-26" and internshipId "microsoft-elevate-2025-26".`
         );
       }
+    }
+
+    if (project.suiteGroup === "code-crew-nexus-2026" && project.timelineGroup !== "2026") {
+      throw new Error(
+        `Project "${project.slug}" in suiteGroup "code-crew-nexus-2026" must belong to timelineGroup "2026".`
+      );
     }
 
     for (const rel of project.relatedLinks ?? []) {

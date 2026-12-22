@@ -245,6 +245,220 @@
       "link": "https://github.com/rajghosh06-dev/nexus-ai-workspace"
     },
     {
+      "slug": "logistics-ecommerce-management-system",
+      "anchorId": "logistics-ecommerce-management-system",
+      "title": "Logistics & E-Commerce Management System",
+      "subtitle": "Code-Crew-Nexus · Year II, Semester 2 PBL",
+      "category": "Software Engineering",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 6,
+      "status": "Collaborative Academic Project",
+      "period": "April–June 2026 (rajghosh06-dev docs commits: Apr 10–17, 2026)",
+      "timeframe": "Apr–Jun 2026",
+      "role": "Collaborative team project (Code-Crew-Nexus) · Rishit Ghosh listed in README Contributors (3 documentation commits under rajghosh06-dev)",
+      "summary": "Team-built Java web application simulating e-commerce and logistics workflows with Jakarta Servlets, JSP, JDBC, MySQL, and Maven WAR packaging.",
+      "description": "Collaborative Year II, Semester 2 PBL repository structured around MVC + DAO with Jakarta Servlets, JSP views, JDBC data access, and MySQL persistence packaged as a Maven WAR (targeting Apache Tomcat 10.1+). The team application covers user registration, login with HttpSession tracking, product catalog browsing, session-based cart management, and order storage. Commits recorded under rajghosh06-dev (3 commits) focus on README restructuring and documentation tooling rather than core servlet implementation.",
+      "stack": [
+        "Java",
+        "Jakarta Servlets",
+        "JSP",
+        "JDBC",
+        "MySQL",
+        "Maven (WAR)"
+      ],
+      "highlights": [
+        "README lists Rishit Ghosh among four contributors (Mangali Sai Krishna, Md. Abdul Rayain, Rishit Ghosh, Yaram Karthik); git history records 21 total commits across three GitHub accounts.",
+        "Academic demo scope only: README explicitly documents plain-text password storage, hardcoded DB settings in DBConnection.java, and a static checkout shipping address."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/online-shopping-website",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/online-shopping-website"
+    },
+    {
+      "slug": "binary-tic-tac-toe-game",
+      "anchorId": "binary-tic-tac-toe-game",
+      "title": "Binary Tic-Tac-Toe Game",
+      "subtitle": "Code-Crew-Nexus · Low-Level Systems PBL",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 7,
+      "status": "Collaborative Academic Project",
+      "period": "April 2026 (repo commits: Apr 5–8, 2026)",
+      "timeframe": "Apr 2026",
+      "role": "Collaborative team project (Code-Crew-Nexus) · Rishit Ghosh listed in README Contributors (4 commits under rajghosh06-dev)",
+      "summary": "Modular text-based two-player 3×3 Tic-Tac-Toe game written in x86 Assembly using MASM 5.0 for DOS/DOSBox.",
+      "description": "Collaborative academic project implementing a two-player ASCII 3×3 Tic-Tac-Toe game (symbols 1 and 0) in x86 Assembly using Microsoft Macro Assembler (MASM) 5.0 in DOS/DOSBox. Source modules (BTICTACT.ASM, GRID.ASM, INPUT.ASM, WINCHECK.ASM) separate grid display and updates, input validation and quit handling (q), row/column/diagonal win detection, draw detection, and turn switching via DOS interrupt int 21h.",
+      "stack": [
+        "x86 Assembly",
+        "MASM 5.0",
+        "DOS / DOSBox",
+        "DOS int 21h"
+      ],
+      "highlights": [
+        "README lists three team contributors (Rishit Ghosh, M. Sai Krishna, Md. Abdul Rayain); all 4 public repository commits appear under rajghosh06-dev, attributed honestly as a team project.",
+        "Constrained academic target: ASCII-only interface requiring DOS/DOSBox and single-key input."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/binary-tic-tac-toe-game",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/binary-tic-tac-toe-game"
+    },
+    {
+      "slug": "smart-memory-manager",
+      "anchorId": "smart-memory-manager",
+      "title": "Smart Memory Manager for Browser Tabs",
+      "subtitle": "Code-Crew-Nexus · Operating Systems PBL",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 8,
+      "status": "Collaborative Academic Project",
+      "period": "April 2026 (repo commits: Apr 8, 2026)",
+      "timeframe": "Apr 2026",
+      "role": "Collaborative Operating Systems PBL (Code-Crew-Nexus) · Rishit Ghosh listed in README Contributors (3 commits under rajghosh06-dev)",
+      "summary": "Modular C simulation modeling browser-tab memory eviction through FIFO, LRU, and Optimal page replacement algorithms.",
+      "description": "Collaborative Operating Systems PBL project written in modular C (src/ and include/ with cross-platform Makefile support for Windows and Linux). Uses a browser-tab analogy to simulate FIFO, LRU, and Optimal page replacement on user-supplied reference strings and frame counts, displaying frame-by-frame replacement traces, total tab evictions (page faults), and tab retention efficiency metrics. Kept distinct from the separate four-algorithm Page Replacement Algorithms Analysis repository.",
+      "stack": [
+        "C",
+        "GCC",
+        "Makefile",
+        "FIFO / LRU / Optimal"
+      ],
+      "highlights": [
+        "README lists four contributors under Code-Crew-Nexus (M. Sai Krishna, MD. Abdul Rayain, Rishit Ghosh, Yaram Karthik); 3 repository commits are recorded under rajghosh06-dev.",
+        "Separate repository from Page Replacement Algorithms Analysis, which focuses on side-by-side HIT/FAULT comparison across four algorithms including LFU."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/smart-memory-manager",
+      "relatedLinks": [
+        {
+          "label": "Related OS PBL comparison",
+          "url": "/projects#page-replacement-algorithms-analysis",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/smart-memory-manager"
+    },
+    {
+      "slug": "articulation-point-analysis",
+      "anchorId": "articulation-point-analysis",
+      "title": "Articulation Point Analysis and Biconnected Components",
+      "subtitle": "Code-Crew-Nexus · DAA PBL",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 9,
+      "status": "Collaborative Academic Project",
+      "period": "April 2026 (repo commits: Apr 4–5, 2026)",
+      "timeframe": "Apr 2026",
+      "role": "Collaborative DAA PBL (Code-Crew-Nexus) · Rishit Ghosh listed in README Contributors (8 commits under rajghosh06-dev)",
+      "summary": "Java CLI application using iterative Tarjan-style DFS to detect articulation points, extract biconnected components, and assess graph reliability.",
+      "description": "Collaborative Design and Analysis of Algorithms (DAA) PBL project built as a Java CLI application (App, Graph, NetworkSimulator, ReliabilityAnalyzer, GraphVisualizer). Loads undirected graphs from CSV or generates synthetic Barabasi-Albert-style scale-free networks, runs iterative Tarjan-style depth-first search to identify articulation points and biconnected components, reports graph reliability metrics and critical-node rankings, and optionally exports interactive HTML visualizations for graphs up to 2,000 nodes.",
+      "stack": [
+        "Java",
+        "Graph Algorithms",
+        "Tarjan DFS",
+        "CSV",
+        "HTML Visualization"
+      ],
+      "highlights": [
+        "README lists three contributors (M. Sai Krishna, Rishit Ghosh, Md. Abdul Rayain); 8 repository commits are recorded under rajghosh06-dev. Not presented as sole authorship of the algorithm or implementation.",
+        "Compiled via javac as documented in the repository; no pom.xml Maven build file is present in the repository tree."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/articulation-point-analysis",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/articulation-point-analysis"
+    },
+    {
+      "slug": "page-replacement-algorithms-analysis",
+      "anchorId": "page-replacement-algorithms-analysis",
+      "title": "Page Replacement Algorithms Analysis",
+      "subtitle": "Code-Crew-Nexus · Operating Systems PBL",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 10,
+      "status": "Collaborative Academic Project",
+      "period": "April 2026 (repo commits: Apr 5, 2026)",
+      "timeframe": "Apr 2026",
+      "role": "Collaborative Operating Systems PBL (Code-Crew-Nexus) · Rishit Ghosh listed in README Contributors (6 commits under rajghosh06-dev)",
+      "summary": "C simulation comparing FIFO, LRU, Optimal, and LFU page replacement algorithms with HIT/FAULT frame traces and cross-platform Makefile support.",
+      "description": "Collaborative Operating Systems PBL assignment implemented in modular C (algorithms.h, fifo.c, lru.c, optimal.c, lfu.c, utils.c, main.c) with a cross-platform Makefile supporting Windows (MinGW/MSYS2) and Linux. Processes a user-supplied reference string and frame count across FIFO, LRU, Optimal, and LFU strategies, printing frame-by-frame HIT/FAULT trace tables and side-by-side total page-fault comparisons. Kept distinct from Smart Memory Manager for Browser Tabs.",
+      "stack": [
+        "C",
+        "Makefile",
+        "FIFO / LRU / Optimal / LFU",
+        "Windows & Linux"
+      ],
+      "highlights": [
+        "README lists four contributors (M. Sai Krishna, Md. Abdul Rayain, Rishit Ghosh, Y. Karthik); 6 repository commits are recorded under rajghosh06-dev.",
+        "Distinct repository and comparative scope from Smart Memory Manager for Browser Tabs (adds LFU and side-by-side fault summaries)."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/page-replacement-algorithms-analysis",
+      "relatedLinks": [
+        {
+          "label": "Related browser-tab simulation",
+          "url": "/projects#smart-memory-manager",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/page-replacement-algorithms-analysis"
+    },
+    {
+      "slug": "cognitive-load",
+      "anchorId": "cognitive-load",
+      "title": "Cognitive Load",
+      "subtitle": "Code-Crew-Nexus · PDF-Based AI Study Assistant",
+      "category": "AI & Machine Learning",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2026",
+      "suiteGroup": "code-crew-nexus-2026",
+      "featured": false,
+      "sortOrder": 11,
+      "status": "Collaborative Group Project",
+      "period": "April 2026 (repo commits: Apr 24, 2026)",
+      "timeframe": "Apr 2026",
+      "role": "Collaborative project — Code-Crew-Nexus team member",
+      "summary": "A PDF-based AI study assistant that organizes learning materials by subject and supports document-grounded question answering through local vector retrieval and Google Gemini.",
+      "description": "Collaborative Code-Crew-Nexus group project combining a FastAPI backend (app.py), PyMuPDF text and image extraction (extractor.py), local ChromaDB retrieval and Google Gemini response generation (rag.py), and a browser frontend (static/index.html, script.js, style.css). Supports uploading PDF study materials into subject folders, generating short textual overviews alongside Mermaid visual overviews, asking subject-specific questions through a chat interface, and displaying referenced images alongside AI answers.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PyMuPDF",
+        "ChromaDB",
+        "Google Gemini",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "highlights": [
+        "Document-grounded study workflow pairing PyMuPDF PDF text and image extraction with local ChromaDB storage and subject-folder organization.",
+        "Subject-scoped Q&A powered by Google Gemini with secondary-model fallback and referenced image display alongside answers.",
+        "Generates textual and Mermaid visual overviews for uploaded PDFs; documented scope covers PDF uploads only."
+      ],
+      "repository": "https://github.com/Code-Crew-Nexus/cognitive-load",
+      "caseStudyAvailable": false,
+      "link": "https://github.com/Code-Crew-Nexus/cognitive-load"
+    },
+    {
       "slug": "personal-notes-manager",
       "anchorId": "personal-notes-manager",
       "title": "Personal Notes Manager",
@@ -344,6 +558,7 @@
       "slug": "campus-connect-hub",
       "anchorId": "campus-connect-hub",
       "title": "Campus Connect Hub",
+      "subtitle": "Java AWT/Swing desktop GUI — separate from Campus Connect Portal web app",
       "category": "Academic Systems",
       "classification": "Collaborative Project",
       "tier": "additional",
@@ -353,22 +568,63 @@
       "status": "Academic Project",
       "period": "October–November 2025",
       "timeframe": "Oct–Nov 2025",
-      "role": "Collaborative academic project (CampusConnectHub; commits by rajghosh06-dev and Starcloud-retro)",
-      "summary": "Role-based campus management desktop GUI built with Java AWT/Swing, MySQL, and JDBC supporting Admin, Faculty, and Student workflows.",
-      "description": "Modular desktop application organized across awt-version/ and swing-version/ directories with dedicated DAO, model, and UI packages backed by MySQL/JDBC. Implements role-based login redirection, modular dashboards, event management, notice boards, and feedback panels structured around Third Normal Form (3NF) schema documentation.",
+      "role": "Collaborative academic project (CampusConnectHub) · Project owner & maintainer: Rishit Ghosh · Team contributors: Shaik Zaheer Abbas, Md. Abdul Rayain, Sitha Sai Kumar",
+      "summary": "Semester-level Java AWT/Swing desktop GUI project exploring role-aware campus interfaces and user-specific dashboard flows for Admin, Faculty, and Student users.",
+      "description": "Collaborative academic desktop GUI application structured across separate awt-version/ and swing-version/ directories. Focuses on login and role-dependent screen presentation, dashboard layouts, interface navigation, buttons, event handling, and conditional display logic that adjusts visible screens and elements for Admin, Faculty, and Student users. Demonstrates Java desktop GUI concepts covered during the semester rather than a finished end-to-end campus-management platform; the repository README marks the database schema section under development, even though DAO, model, and connection scaffolding files exist inside the Swing source tree.",
       "stack": [
-        "Java AWT / Swing",
-        "MySQL",
-        "JDBC",
-        "DAO / Model / UI"
+        "Java",
+        "AWT",
+        "Swing",
+        "Desktop GUI",
+        "Event-Driven UI"
       ],
       "highlights": [
-        "Separates database access (DAO), domain models, and role-specific Swing/AWT interface screens.",
-        "Collaborative organization repository—not presented as sole individual authorship."
+        "Role-dependent interface presentation for Admin, Faculty, and Student users with tailored dashboard screens.",
+        "Desktop GUI workflows, navigation, buttons, event handling, and conditional display logic across AWT and Swing implementations.",
+        "Semester-level collaborative Java GUI project preserving team credits—not presented as sole authorship or a complete database-backed platform."
       ],
       "repository": "https://github.com/CampusConnectHub/campus-connect-client",
       "caseStudyAvailable": false,
       "link": "https://github.com/CampusConnectHub/campus-connect-client"
+    },
+    {
+      "slug": "campus-connect-portal",
+      "anchorId": "campus-connect-portal",
+      "title": "Campus Connect Portal",
+      "subtitle": "Java JSP/Servlet/JDBC web application — separate from Campus Connect Hub desktop client",
+      "category": "Academic Systems",
+      "classification": "Collaborative Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 2,
+      "status": "Collaborative Web Application",
+      "period": "September–October 2025 (rajghosh06-dev commits: Sep 15–28, 2025)",
+      "timeframe": "Sep–Oct 2025",
+      "role": "Collaborative organization repository (CampusConnectHub) · 23 commits recorded under rajghosh06-dev; README has no personal contributors list",
+      "summary": "Modular role-based Java web application (JSP, Servlets, JDBC, Maven, MySQL) supporting Student, Faculty, and Admin campus workflows.",
+      "description": "Separate web implementation under the CampusConnectHub organization, distinct from the Java AWT/Swing Campus Connect Hub desktop client. Structured as a Maven backend with modular com.campusconnect packages covering admin, announcement, assignment, attendance, auth, faculty, notification, project, student, and utility layers backed by MySQL and JSP/Servlet views.",
+      "stack": [
+        "Java",
+        "JSP / Servlets",
+        "JDBC",
+        "Maven",
+        "MySQL"
+      ],
+      "highlights": [
+        "Attributed on repository commit evidence (23 commits recorded under rajghosh06-dev); the README does not list individual contributors, and sole authorship is not claimed.",
+        "Kept strictly separate from Campus Connect Hub (campus-connect-client), which is the Java AWT/Swing desktop GUI implementation."
+      ],
+      "repository": "https://github.com/CampusConnectHub/campus-connect-portal",
+      "relatedLinks": [
+        {
+          "label": "Desktop GUI counterpart",
+          "url": "/projects#campus-connect-hub",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/CampusConnectHub/campus-connect-portal"
     },
     {
       "slug": "calculator-awt",
@@ -379,7 +635,7 @@
       "tier": "additional",
       "timelineGroup": "2025",
       "featured": false,
-      "sortOrder": 2,
+      "sortOrder": 3,
       "status": "Academic Project",
       "period": "September–October 2025",
       "timeframe": "Sep–Oct 2025",
@@ -407,7 +663,7 @@
       "tier": "additional",
       "timelineGroup": "2025",
       "featured": false,
-      "sortOrder": 3,
+      "sortOrder": 4,
       "status": "Fork Branch Contribution",
       "period": "September–October 2025",
       "timeframe": "Sep–Oct 2025",
@@ -432,12 +688,13 @@
       "slug": "employee-management-system",
       "anchorId": "employee-management-system",
       "title": "Employee Management System",
+      "subtitle": "4-member PPS-2 Singly Linked List CLI — separate from Circular Linked List implementation",
       "category": "Academic Systems",
       "classification": "Collaborative Project",
       "tier": "additional",
       "timelineGroup": "2025",
       "featured": false,
-      "sortOrder": 4,
+      "sortOrder": 5,
       "status": "Academic Project",
       "period": "2025",
       "timeframe": "2025",
@@ -466,6 +723,43 @@
       "link": "https://github.com/rajghosh06-dev/employee-management-system"
     },
     {
+      "slug": "employee-management-system-cll",
+      "anchorId": "employee-management-system-cll",
+      "title": "Employee Management System using Circular Linked List",
+      "subtitle": "Individual Circular Singly Linked List CLI — separate from 4-member PPS-2 SLL team project",
+      "category": "Academic Systems",
+      "classification": "Academic Project",
+      "tier": "additional",
+      "timelineGroup": "2025",
+      "featured": false,
+      "sortOrder": 6,
+      "status": "Individual Academic Project",
+      "period": "August–September 2025 (repo commits: Aug 31 – Sep 3, 2025)",
+      "timeframe": "Aug–Sep 2025",
+      "role": "Individual academic project by Rishit Ghosh (README author credit; 8 commits under rajghosh06-dev)",
+      "summary": "C command-line application managing employee records and salary breakdowns with a Circular Singly Linked List.",
+      "description": "Separate individual C implementation (employee_management.c) storing employee records in a Circular Singly Linked List. Supports employee insertion, deletion by ID, modification, ID search, name-based lookup, alphabetical listing, full system reset, and salary calculation with Basic, HRA (10%), DA (5%), and CA (3%) allowance breakdown. Kept strictly separate from the four-member PPS-2 Singly Linked List Employee Management System.",
+      "stack": [
+        "C",
+        "Circular Singly Linked List",
+        "CLI"
+      ],
+      "highlights": [
+        "README explicitly identifies Rishit Ghosh as the author, backed by 8 commits recorded under rajghosh06-dev.",
+        "Distinct repository and data-structure implementation from the 4-member PPS-2 Singly Linked List team project."
+      ],
+      "repository": "https://github.com/rajghosh06-dev/Employee-Management-System-using-CLL",
+      "relatedLinks": [
+        {
+          "label": "4-member SLL team project",
+          "url": "/projects#employee-management-system",
+          "internal": true
+        }
+      ],
+      "caseStudyAvailable": false,
+      "link": "https://github.com/rajghosh06-dev/Employee-Management-System-using-CLL"
+    },
+    {
       "slug": "pollution-drift-predictor",
       "anchorId": "pollution-drift-predictor",
       "title": "Pollution Drift Predictor",
@@ -475,7 +769,7 @@
       "timelineGroup": "2025",
       "internshipId": "edunet-shell-2025",
       "featured": false,
-      "sortOrder": 5,
+      "sortOrder": 7,
       "status": "Internship Project",
       "period": "Jun–Jul 2025 (repo uploaded Aug–Sep 2025)",
       "timeframe": "Jun–Jul 2025",

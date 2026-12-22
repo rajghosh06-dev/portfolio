@@ -6681,6 +6681,14 @@ html.dark .editorial-active-build__role {
   color: var(--color-text-primary);
 }
 
+.editorial-timeline-project__subtitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.89rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-accent-ink);
+}
+
 .editorial-timeline-project__role {
   margin: 0 0 var(--space-3);
   font-family: var(--font-mono);
@@ -6731,6 +6739,21 @@ html.dark .editorial-timeline-project__role {
 
 .editorial-sciml-disclosure__inner {
   margin-top: var(--space-4);
+}
+
+/* Nested Collaborative Subsection (2026 Code-Crew-Nexus) */
+.editorial-subsection {
+  margin-top: var(--space-8);
+}
+
+.editorial-subsection__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding: 1.25rem 0 1.15rem;
+  border-top: 1px solid var(--color-border-strong);
 }
 
 /* Microsoft Elevate Unified Suite */

@@ -166,6 +166,9 @@ function TimelineProjectRow({ project }: { project: Project }) {
 
       <div className="editorial-timeline-project__body">
         <h3 className="editorial-timeline-project__title">{project.title}</h3>
+        {project.subtitle ? (
+          <p className="editorial-timeline-project__subtitle">{project.subtitle}</p>
+        ) : null}
         <p className="editorial-timeline-project__role">{project.role}</p>
         <p className="editorial-timeline-project__desc">{project.description}</p>
 
@@ -323,22 +326,29 @@ export default function Projects() {
               })}
             </div>
 
-            {activeFilter !== "All" ? (
-              <div className="editorial-filter-status">
+            <div className="editorial-filter-status" aria-live="polite">
+              {activeFilter === "All" ? (
                 <p>
-                  Showing <strong>{visibleCount}</strong>{" "}
-                  {visibleCount === 1 ? "project" : "projects"} in{" "}
-                  <strong>{activeFilter}</strong> (chronological order preserved).
+                  Showing <strong>{visibleCount}</strong> of <strong>{projects.length}</strong>{" "}
+                  projects across <strong>{visibleBands.length}</strong> archive groups.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setActiveFilter("All")}
-                  className="editorial-inline-link editorial-filter-reset"
-                >
-                  Reset filter
-                </button>
-              </div>
-            ) : null}
+              ) : (
+                <>
+                  <p>
+                    Showing <strong>{visibleCount}</strong>{" "}
+                    {visibleCount === 1 ? "project" : "projects"} in{" "}
+                    <strong>{activeFilter}</strong> (chronological order preserved).
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter("All")}
+                    className="editorial-inline-link editorial-filter-reset"
+                  >
+                    Reset filter
+                  </button>
+                </>
+              )}
+            </div>
           </section>
 
           {visibleBands.map((band) => {
@@ -368,6 +378,64 @@ export default function Projects() {
                     ))
                   ) : band.id === "2025-26" ? (
                     <MsElevateSuite items={bandProjects} />
+                  ) : band.id === "2026" ? (
+                    (() => {
+                      const main2026Projects = bandProjects.filter(
+                        (project) => project.suiteGroup !== "code-crew-nexus-2026"
+                      );
+                      const ccn2026Projects = bandProjects.filter(
+                        (project) => project.suiteGroup === "code-crew-nexus-2026"
+                      );
+                      return (
+                        <>
+                          {main2026Projects.length > 0 ? (
+                            <ul className="editorial-timeline-list">
+                              {main2026Projects.map((project) => (
+                                <TimelineProjectRow key={project.slug} project={project} />
+                              ))}
+                            </ul>
+                          ) : null}
+                          {ccn2026Projects.length > 0 ? (
+                            <div
+                              id="code-crew-nexus-projects"
+                              className="editorial-subsection editorial-anchor-target"
+                              aria-labelledby="ccn-2026-heading"
+                            >
+                              <div className="editorial-subsection__head">
+                                <div>
+                                  <p className="editorial-suite__eyebrow">
+                                    Collaborative Organization · Code-Crew-Nexus
+                                  </p>
+                                  <h3 id="ccn-2026-heading" className="editorial-suite__title">
+                                    Code-Crew-Nexus Collaborative Projects
+                                  </h3>
+                                  <p className="editorial-suite__summary">
+                                    Six collaborative academic group projects hosted under
+                                    Code-Crew-Nexus across coursework and PBL modules. Urban Air
+                                    Quality Index &amp; Pollutant Drift Analysis is also part of
+                                    this organization and remains in the main 2026 list above.
+                                  </p>
+                                </div>
+                                <a
+                                  href="https://github.com/Code-Crew-Nexus"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="editorial-inline-link editorial-suite__link"
+                                >
+                                  Organization profile
+                                  <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                                </a>
+                              </div>
+                              <ul className="editorial-timeline-list">
+                                {ccn2026Projects.map((project) => (
+                                  <TimelineProjectRow key={project.slug} project={project} />
+                                ))}
+                              </ul>
+                            </div>
+                          ) : null}
+                        </>
+                      );
+                    })()
                   ) : (
                     <ul className="editorial-timeline-list">
                       {bandProjects.map((project) => (
